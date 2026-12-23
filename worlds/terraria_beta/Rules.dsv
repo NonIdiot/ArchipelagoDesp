@@ -50,7 +50,7 @@ Traveling Merchant;                 ;                                           
 Lifeform Analyzer;                  ;                                           Traveling Merchant;
 DPS Meter;                          ;                                           Traveling Merchant;
 Stopwatch;                          ;                                           Traveling Merchant;
-Work Bench;
+Work Bench; // Yeah... this is gonna be required in a LOT once Recipe Station Randomization hits.
 Timber!!;                           Achievement | Early;
 Benched;                            Achievement | Early;                        Work Bench;
 Stop! Hammer Time!;                 Achievement | Early;
@@ -62,11 +62,17 @@ Merchant;                           Npc;
 Lumberjack;                         Fargo;
 Deviantt NPC;                       Fargo;
 Squirrel;                           Fargo;
-Bug Net;                            ;                                           Merchant | (@fishing & Angler);
-Any Bug Net;                        ;                                           Bug Net | Lavaproof Bug Net | Golden Bug Net;
-Any Bait;                           ;                                           Any Bug Net | (@fargo & #King Slime); // All eternity mode bosses drop crates. King Slime is Sphere 1, so it's the easiest to put here.
+Sickle;                             ;                                           Merchant;
+Hay;                                ;                                           Sickle;
+Baguette;                           Calamity;                                   Furnace & Hay;
+Can Of Worms;                       ;                                           @rare | (Shimmer & Herb Bag);
+Herb Bag;                           ;                                           @rare | @calamity; // Be sure if Space is added to Depth Randomization that it is accounted for.
+Bug Net;                            ;                                           (Merchant | (Regular Fishing & Angler)); // This is for the item itself, not ANY bug net.
+Any Bug Net;                        ;                                           (Bug Net | Lavaproof Bug Net | Golden Bug Net);
+Any Bait;                           ;                                           (Any Bug Net | (@fargo & (#King Slime | #Eye of Cthulhu | #Evil Boss)) | (@rare & Can Of Worms)); // All eternity mode bosses drop crates. These bosses are Sphere 1, so it's the easiest to put here. Anyways, Can Of Worms is placed as @rare regardless, because it's still nonrenewable.
 Any Fishing Rod; // Unused and implied. At least, until Recipe Station Randomization comes in.
 Regular Fishing;                    ;                                           @fishing & Any Fishing Rod & Any Bait;
+Any Food; // Apples from trees. Pomegranates in getfixedboi.
 Heavy Metal;                        Achievement | Early;
 Dye Trader;                         Npc;                                        @npc(4);
 Dye Vat;                            ;                                           Dye Trader;
@@ -80,22 +86,30 @@ You Can Do It!;                     Achievement | Early;
 Wulfrum Battery;                    Calamity;
 Wulfrum Armor;                      Calamity | Armor Minions(1);
 Furnace;
-Grass Seeds;                        ;                                           Dryad; // Technically possible with Extractinating Poo, which would require both an Extractinator, a food source (like fruits from trees), and a toilet. But it's VERY grindy.
+Heavy Assembler;                    ;                                           Iron Bar & Anvil;
+Any Toilet;                         ;                                           (Anvil & Iron Bar) | Sawmill | Heavy Assembler | (Solidifier & Slime Block); // Also possible with Sky Mill + Sunplate, Ice Machine + Snow Block, etc.
+Poo;                                ;                                           Any Toilet & Any Food;
+Grass Seeds;                        ;                                           Dryad; // Can be obtained through Poo Extractination in 1.4.5, which is a pain to get (1/150 chance) (Extractinator & Poo & @rare).
 Copper Coin;
 Silver Coin;
 Gold Coin;
 Platinum Coin; // A bit grindy, UNLESS in Journey. Anything that requires this is either a Researchsanity location, or something the player is already late-game for already.
 Mushroom;
 Lens;
+Mining Helmet;                      ;                                           Merchant;
 Lesser Healing Potion;              ;                                           Regular Fishing | #King Slime | #Eye of Cthulhu | (@calamity & (#Desert Scourge | #Crabulon)) | Bottle | Merchant; // Also drops from Brain of Cthulhu, but doesn't from Eater of Worlds, so not putting it here.
 Lesser Mana Potion;                 ;                                           Regular Fishing | Merchant | Dungeon;
-Researchsanity - Lifeform Analyzer; Research | SphereOneResearch;               Lifeform Analyzer & 1_Research_Acc;
+Researchsanity - Lifeform Analyzer; Research;                                   Lifeform Analyzer & 1_Research_Acc;
 Researchsanity - Dye Vat;           Research;                                   Dye Vat & 1_Research_Oth;
+Researchsanity - Sickle;            Research;                                   Sickle & 1_Research_Wep;
+Researchsanity - Hay;               Research;                                   Hay & 100_Research_Til;
+Researchsanity - Baguette;          Research | Calamity;                        Baguette & 5_Research;
 Researchsanity - Bug Net;           Research;                                   Bug Net & 1_Research_Oth;
 Researchsanity - Copper Coin;       Research | SphereOneResearch;               Copper Coin & 100_Research_Til;
 Researchsanity - Silver Coin;       Research | SphereOneResearch;               Silver Coin & 100_Research_Til;
 Researchsanity - Gold Coin;         Research | SphereOneResearch;               Gold Coin & 100_Research_Til;
 Researchsanity - Platinum Coin;     Research | SphereOneResearch;               Platinum Coin & 100_Research_Til;
+Researchsanity - Mining Helmet;     Research;                                   Mining Helmet & 1_Research_Oth;
 Researchsanity - Lesser Healing Potion; Research | SphereOneResearch;           Lesser Healing Potion & 30_Research;
 Researchsanity - Lesser Mana Potion; Research;                                  Lesser Mana Potion & 30_Research;
 
@@ -105,16 +119,17 @@ Progressive Depth;                  Progressive Item(3) | Depth;
 // Surface exploration
 Cactus;
 Unusual Survival Strategies;        Achievement | Early;                        Bottled Water;
+Jungle Grass Seeds;
+Green Thread;                       ;                                           Jungle Grass Seeds & Loom;
 Aglet;
 Radar;
 Wand of Sparking;
 Heliophobia;                        Achievement | Rare;
 Blighted Gel;                       Calamity;
-Evil Powder;
 Archaeologist;                      Achievement | Rare;
 Zoologist;                          Npc;                                        Underground;
 Cat;                                Pet;                                        Zoologist;
-Feeling Petty;                      Achievement;                                Cat | Dog;
+Feeling Petty;                      Achievement;                                Squire Slime | Cat | Dog;
 Dog;                                Pet;                                        Zoologist;
 Painter;                            Npc;                                        @npc(8);
 A Rather Blustery Day;              Achievement | Time;
@@ -122,12 +137,14 @@ Enchanted Sword;
 Pretty in Pink;                     Achievement | Rare;
 Marathon Medalist;                  Achievement | Grindy;
 Angler;                             Npc;
-Fisherman's Pocket Guide;           ;                                           (Angler & (Regular Fishing | (@fargo & Tinkerer's Workshop & Bug Net))) | (Shimmer & Weather Radio) | (@fargo & (Banished Baron | #Duke Fishron)); // Last combination is quite grindy.
-Weather Radio;                      ;                                           (Angler & (Regular Fishing | (@fargo & Tinkerer's Workshop & Bug Net))) | (Shimmer & Sextant) | (@fargo & (Banished Baron | #Duke Fishron));
-Sextant;                            ;                                           (Angler & (Regular Fishing | (@fargo & Tinkerer's Workshop & Bug Net))) | (Shimmer & Fisherman's Pocket Guide) | (@fargo & (Banished Baron | #Duke Fishron));
-High Test Fishing Line;             ;                                           (Regular Fishing & Angler) | (Shimmer & Tackle Box) | (@fargo & (Banished Baron | #Duke Fishron)); // Last combination is quite grindy.
-Angler Earring;                     ;                                           (Regular Fishing & Angler) | (Shimmer & High Test Fishing Line) | (@fargo & (Banished Baron | #Duke Fishron));                                           
-Tackle Box;                         ;                                           (Regular Fishing & Angler) | (Shimmer & Angler Earring) | (@fargo & (Banished Baron | #Duke Fishron));                          
+Angler Item;                        Fargo;                                      Angler & ((@fargo & Squirrel) | Any Bug Net);
+// For the 3 (@fargo & Tinkerer's Workshop & Angler Item) here below, there's a recipe to turn an Angler item into one of them.
+Fisherman's Pocket Guide;           ;                                           (Angler & (Regular Fishing | (@fargo & Tinkerer's Workshop & Angler Item))) | (Shimmer & Weather Radio) | (@fargo & (#Banished Baron | #Duke Fishron));
+Weather Radio;                      ;                                           (Angler & (Regular Fishing | (@fargo & Tinkerer's Workshop & Angler Item))) | (Shimmer & Sextant) | (@fargo & (#Banished Baron | #Duke Fishron));
+Sextant;                            ;                                           (Angler & (Regular Fishing | (@fargo & Tinkerer's Workshop & Angler Item))) | (Shimmer & Fisherman's Pocket Guide) | (@fargo & (#Banished Baron | #Duke Fishron));
+High Test Fishing Line;             ;                                           (Regular Fishing & Angler) | (Shimmer & Tackle Box) | (@fargo & @rare & #Duke Fishron); // Last combination is quite grindy for these 3, as they are 5.9%. (Merchant & Angler) is irrelevant for these, as it requires fishing too.
+Angler Earring;                     ;                                           (Regular Fishing & Angler) | (Shimmer & High Test Fishing Line) | (@fargo & @rare & #Duke Fishron);
+Tackle Box;                         ;                                           (Regular Fishing & Angler) | (Shimmer & Angler Earring) | (@fargo & @rare & #Duke Fishron);
 Servant-in-Training;                Achievement | Fishing;                      (Regular Fishing & Angler);
 \10 Fishing Quests;                 Achievement | Fishing;                      (Regular Fishing & Angler);
 Trout Monkey;                       Achievement | Fishing;                      (Regular Fishing & Angler);
@@ -136,6 +153,12 @@ Fast and Fishious;                  Achievement | Fishing;                      
 Supreme Helper Minion!;             Achievement | Fishing;                      (Regular Fishing & Angler);
 Water Walking Boots;
 Aquatic Heart;                      Calamity;
+Blue Berries;
+Blue Dye;                           ;                                           Blue Berries & Dye Vat;
+Pink Prickly Pear; // Should it be @rare? I don't think so, even if it takes maybe an hour of waiting while doing other things.
+Pink Dye;                           ;                                           Pink Prickly Pear & Dye Vat;
+Pink Slime Tiara;                   Fargo;                                      (@rare & Deviantt NPC) | (Slime Crown & Pink Dye & Dye Vat);
+Pink Gel;                           ;                                           @calamity | @rare | (@fargo & Pink Slime Tiara); // First combination is from King Slime spewing a Pinky, or from Surface Shrines.
 Bottle;                             ;                                           Furnace;
 Bottled Water;                      ;                                           Bottle;
 Daybloom;
@@ -148,36 +171,55 @@ Coral;
 Antlion Mandible; // Sphere One regardless of depth, as Antlions (the non-moving ones) can spawn on the surface during daytime.
 Diving Helmet; // A bit grindy to get. Oh well.
 Shark Fin; // Also grindy.
-Flipper;                            ;                                           Regular Fishing; // Technically possible with water chests, but not guaranteed per world.
-Breathing Reed;                     ;                                           Regular Fishing; // Same as Flipper.
+Rich Mahogany;
+Climbing Claws;                     ;                                           @rare | (Shimmer & Shoe Spikes) | (Shimmer & Tiger Climbing Gear); // Technically possible with surface chests, but not guaranteed per world, but thing is fishing is ALSO rare. Also, check the Tiger Climbing Gear combination with Calamity.
+Flipper;                            ;                                           Regular Fishing | @rare; // Technically possible with water chests, but not guaranteed per world.
+Breathing Reed;                     ;                                           Regular Fishing | @rare; // Same as Flipper.
 Frog Leg;                           ;                                           Regular Fishing;
 Sailfish Boots;                     ;                                           Regular Fishing;
 Jellyfish Necklace; // Yet again, pretty grindy. Pretty sure it can be found in Surface oceans, too, but that's not guaranteed.
 Double Cod;                         ;                                           Regular Fishing;
 Frost Minnow;                       ;                                           Regular Fishing;
 // All Blood Orb methods of getting potions should be considered Grindy.
-Ammo Reservation Potion;            ;                                           Bottled Water & ((Bottle & Double Cod & Moonglow) | (Blood Orb & Alchemy Table)); // Fishing Logic relevant for non-Blood Orb recipe.
-Archery Potion;                     ;                                           Bottled Water & ((Bottle & Daybloom) | (Blood Orb & Alchemy Table));
-Battle Potion;                      ;                                           Bottled Water & ((Bottle & Deathweed) | (Blood Orb & Alchemy Table));
-Builder Potion;                     ;                                           (Mechanic & Goblin Tinkerer) | (Bottled Water & ((Bottle & Blinkroot & Shiverthorn & Moonglow) | (Blood Orb & Alchemy Table))); // Not sure if Mechanic can be happy enough to sell these without Goblin Tinkerer, but just being safe.
-Flipper Potion;                     ;                                           Bottled Water & ((Bottle & Shiverthorn & Waterleaf) | (Blood Orb & Alchemy Table));
-Gills Potion;                       ;                                           Bottled Water & ((Bottle & Waterleaf & Coral) | (Blood Orb & Alchemy Table));
-Hunter Potion;                      ;                                           Bottled Water & ((Bottle & Daybloom & Blinkroot & Shark Fin) | (Blood Orb & Alchemy Table));
-Invisibility Potion;                ;                                           Bottled Water & ((Bottle & Blinkroot & Moonglow) | (Blood Orb & Alchemy Table));
-Magic Power Potion;                 ;                                           Bottled Water & ((Bottle & Moonglow & Deathweed & Fallen Star) | (Blood Orb & Alchemy Table));
-Mana Regeneration Potion;           ;                                           Bottled Water & ((Bottle & Moonglow & Daybloom & Fallen Star) | (Blood Orb & Alchemy Table));
-Mining Potion;                      ;                                           Bottled Water & ((Bottle & Antlion Mandible & Blinkroot) | (Blood Orb & Alchemy Table));
-Night Owl Potion;                   ;                                           Bottled Water & ((Bottle & Daybloom & Blinkroot) | (Blood Orb & Alchemy Table));
-Regeneration Potion;                ;                                           Bottled Water & ((Bottle & Daybloom & Mushroom) | (Blood Orb & Alchemy Table));
-Sonar Potion;                       ;                                           Bottled Water & ((Bottle & Waterleaf & Coral) | (Blood Orb & Alchemy Table)); // It's the same recipe as Gills Potion, yes.
-Swiftness Potion;                   ;                                           Bottled Water & ((Bottle & Blinkroot & Cactus) | (Blood Orb & Alchemy Table));
-Thorns Potion;                      ;                                           Bottled Water & ((Bottle & Deathweed & Cactus) | (Blood Orb & Alchemy Table));
-Warmth Potion;                      ;                                           Bottled Water & ((Bottle & Frost Minnow & Shiverthorn) | (Blood Orb & Alchemy Table));
-Water Walking Potion;               ;                                           Bottled Water & ((Bottle & Waterleaf & Shark Fin) | (Blood Orb & Alchemy Table));
+Ammo Reservation Potion;            ;                                           Bottled Water & ((Bottle & Double Cod & Moonglow) | (@calamity & Blood Orb & Alchemy Table));
+Archery Potion;                     ;                                           Bottled Water & ((Bottle & Daybloom) | (@calamity & Blood Orb & Alchemy Table));
+Battle Potion;                      ;                                           Bottled Water & ((Bottle & Deathweed) | (@calamity & Blood Orb & Alchemy Table));
+Builder Potion;                     ;                                           (Mechanic & Goblin Tinkerer) | (Bottled Water & ((Bottle & Blinkroot & Shiverthorn & Moonglow) | (@calamity & Blood Orb & Alchemy Table))); // Not sure if Mechanic can be happy enough to sell these without Goblin Tinkerer, but just being safe.
+Flipper Potion;                     ;                                           Bottled Water & ((Bottle & Shiverthorn & Waterleaf) | (@calamity & Blood Orb & Alchemy Table));
+Gills Potion;                       ;                                           Bottled Water & ((Bottle & Waterleaf & Coral) | (@calamity & Blood Orb & Alchemy Table));
+Hunter Potion;                      ;                                           Bottled Water & ((Bottle & Daybloom & Blinkroot & Shark Fin) | (@calamity & Blood Orb & Alchemy Table));
+Invisibility Potion;                ;                                           Bottled Water & ((Bottle & Blinkroot & Moonglow) | (@calamity & Blood Orb & Alchemy Table));
+Magic Power Potion;                 ;                                           Bottled Water & ((Bottle & Moonglow & Deathweed & Fallen Star) | (@calamity & Blood Orb & Alchemy Table));
+Mana Regeneration Potion;           ;                                           Bottled Water & ((Bottle & Moonglow & Daybloom & Fallen Star) | (@calamity & Blood Orb & Alchemy Table));
+Mining Potion;                      ;                                           Bottled Water & ((Bottle & Antlion Mandible & Blinkroot) | (@calamity & Blood Orb & Alchemy Table));
+Night Owl Potion;                   ;                                           Bottled Water & ((Bottle & Daybloom & Blinkroot) | (@calamity & Blood Orb & Alchemy Table));
+Regeneration Potion;                ;                                           Bottled Water & ((Bottle & Daybloom & Mushroom) | (@calamity & Blood Orb & Alchemy Table));
+Sonar Potion;                       ;                                           Bottled Water & ((Bottle & Waterleaf & Coral) | (@calamity & Blood Orb & Alchemy Table)); // It's the same recipe as Gills Potion, yes.
+Swiftness Potion;                   ;                                           Bottled Water & ((Bottle & Blinkroot & Cactus) | (@calamity & Blood Orb & Alchemy Table));
+Thorns Potion;                      ;                                           Bottled Water & ((Bottle & Deathweed & Cactus) | (@calamity & Blood Orb & Alchemy Table));
+Warmth Potion;                      ;                                           Bottled Water & ((Bottle & Frost Minnow & Shiverthorn) | (@calamity & Blood Orb & Alchemy Table));
+Water Walking Potion;               ;                                           Bottled Water & ((Bottle & Waterleaf & Shark Fin) | (@calamity & Blood Orb & Alchemy Table));
+Wooden Crate;                       ;                                           Regular Fishing | (@fargo & #Eye of Cthulhu);
+Iron Crate;                         ;                                           Regular Fishing | (@fargo & King Slime); // Be sure to test if minimum fishing gear (Wooden Fishing Pole, 5% bait power) can get Iron Crates still. (Even if so, maybe mark as @rare without proper bait?)
+Golden Crate;                       ;                                           Regular Fishing & (Bug Net | (Angler & Mechanic)); // Either Enchanted Nightcrawlers from Worms, or Mechanic's Rod. Again, be sure to test if possible with minimum fishing gear instead.
+Researchsanity - Cactus;            Research | SphereOneResearch;               Cactus & 100_Research_Til;
+Researchsanity - Green Thread;      Research;                                   Green Thread & 5_Research;
 Researchsanity - Aglet;             Research | SphereOneResearch;               Aglet & 1_Research_Acc;
 Researchsanity - Radar;             Research | SphereOneResearch;               Radar & 1_Research_Acc;
 Researchsanity - Wand of Sparking;  Research | SphereOneResearch;               Wand of Sparking & 1_Research_Wep;
-Researchsanity - Cactus;            Research | SphereOneResearch;               Cactus & 100_Research_Til;
+Researchsanity - Blue Berries;      Research | SphereOneResearch;               Blue Berries & 3_Research;
+Researchsanity - Blue Dye;          Research;                                   Blue Dye & 3_Research;
+Researchsanity - Pink Prickly Pear; Research | SphereOneResearch;               Pink Prickly Pear & 3_Research;
+Researchsanity - Pink Slime Tiara;  Research | Fargo;                           Pink Slime Tiara & 3_Research;
+Researchsanity - Pink Dye;          Research;                                   Pink Dye & 3_Research;
+Researchsanity - Bottle;            Research | SphereOneResearch;               Bottle & 25_Research;
+Researchsanity - Bottled Water;     Research | SphereOneResearch;               Bottled Water & 30_Research;
+Researchsanity - Daybloom;          Research | SphereOneResearch;               Daybloom & 25_Research;
+Researchsanity - Moonglow;          Research | SphereOneResearch;               Moonglow & 25_Research;
+Researchsanity - Blinkroot;         Research | SphereOneResearch;               Blinkroot & 25_Research;
+Researchsanity - Waterleaf;         Research | SphereOneResearch;               Waterleaf & 25_Research;
+Researchsanity - Deathweed;         Research | SphereOneResearch;               Deathweed & 25_Research;
+Researchsanity - Shiverthorn;       Research | SphereOneResearch;               Shiverthorn & 25_Research;
 Researchsanity - Ammo Reservation Potion; Research;                             Ammo Reservation Potion & 20_Research;
 Researchsanity - Archery Potion;    Research | SphereOneResearch;               Archery Potion & 20_Research;
 Researchsanity - Battle Potion;     Research | SphereOneResearch;               Battle Potion & 20_Research;
@@ -194,31 +236,62 @@ Researchsanity - Regeneration Potion; Research | SphereOneResearch;             
 Researchsanity - Sonar Potion;      Research | SphereOneResearch;               Sonar Potion & 20_Research;
 Researchsanity - Swiftness Potion;  Research | SphereOneResearch;               Swiftness Potion & 20_Research;
 Researchsanity - Thorns Potion;     Research | SphereOneResearch;               Thorns Potion & 20_Research;
-Researchsanity - Warmth Potion;     Research | SphereOneResearch;               Warmth Potion & 20_Research;
+Researchsanity - Warmth Potion;     Research;                                   Warmth Potion & 20_Research;
 Researchsanity - Water Walking Potion; Research | SphereOneResearch;            Water Walking Potion & 20_Research;
 // Wrath, Rage, and Heartreach Potions were excluded due to being Evil-specific.
+// No crates in Researchsanity due to Hardmode locking the player out of the pre-Hardmode variant without Shimmer.
 
 // Sky exploration
-Into Orbit;                         Location | Depth;
-Mysterious Circuitry;               Calamity;
-Dubious Plating;                    Calamity;
+Into Orbit;                         Depth | Depth Achievement;
+// Not enough Circuitry/Plating in planetoids to research. Must be obtained from Burrowers (which spawn in Caverns) or Cavern Arsenal Labs. (Possible Shimmer combination for researching/Shimmering Codebreaker Base?)
+Mysterious Circuitry;               Calamity;                                   Cavern;
+Dubious Plating;                    Calamity;                                   Cavern;
 Charging Station;                   Calamity;
-Codebreaker Base;                   Calamity;
+Power Cell Factory;                 Calamity; // If this wasn't Sphere One, it would cause a lot of logic changes.
+Draedon Power Cell;                 Calamity;                                   Power Cell Factory;
+Codebreaker Base;                   Calamity;                                   Charging Station & Mysterious Circuitry & Dubious Plating & Anvil;
+Laboratory Panels;                  Calamity;                                   Iron Bar & Heavy Assembler;
+Laboratory Plating;                 Calamity;                                   Iron Bar & Heavy Assembler; // Could have a combination that just requires mining the Sky planetoid apart. Needs testing.
+Rusted Plating;                     Calamity;                                   Laboratory Plating & Anvil;
+Rusted Pipes;                       Calamity;                                   Iron Bar & Anvil;
+Laboratory Pipe Plating;            Calamity;                                   Laboratory Plating & Rusted Pipes & Anvil;
+Hazard Chevron Panels;              Calamity;                                   Laboratory Panels & Painter;
+Any Calamity Essence Plate;         Calamity;                                   Cinderplate | Navyplate | Onyxplate | Elumplate | Havocplate | Plagueplate;
+Cinderplate;                        Calamity; // Obtainable from Sky Lab in 100+. Also has Essence of Sunlight + Obsidian + Can Access Hellforge recipe, or Navyplate Shimmer recipe.
+Navyplate;                          Calamity;                                   (Sea Prism & Obsidian & Can Access Hellforge) | (Shimmer & Any Calamity Essence Plate);
+Onyxplate;                          Calamity;                                   Cavern | (Obsidian & Can Access Hellforge) | (Shimmer & Any Calamity Essence Plate); // Be sure Cavern Lab gives 100+. Also check if other labs have 100+.
+Elumplate;                          Calamity;                                   (Essence of Eleum & Obsidian & Can Access Hellforge) | (Shimmer & Any Calamity Essence Plate);
+Havocplate;                         Calamity;                                   Underworld | (Essence of Havoc & Obsidian & Can Access Hellforge) | (Shimmer & Any Calamity Essence Plate);
+Plagueplate;                        Calamity;                                   (Plague Cell Canister & Obsidian & Can Access Hellforge) | (Shimmer & Any Calamity Essence Plate);
+Lab Turret;                         Calamity;                                   Mysterious Circuitry & Dubious Plating & Anvil;
+Onyx Turret;                        Calamity;                                   Mysterious Circuitry & Dubious Plating & Onyxplate & Anvil;
+Water Turret;                       Calamity;                                   Mysterious Circuitry & Dubious Plating & Navyplate & Anvil;
 Starfury;
 Celestial Magnet;
 Clumsy Slime;                       Pet;
 Damselfish;                         ;                                           Regular Fishing;
 Feather;
-Calming Potion;                     ;                                           Bottled Water & ((Bottle & Damselfish & Daybloom) | (Blood Orb & Alchemy Table));
-Featherfall Potion;                 ;                                           Bottled Water & ((Bottle & Daybloom & Blinkroot & Feather) | (Blood Orb & Alchemy Table));
+Calming Potion;                     ;                                           Bottled Water & ((Bottle & Damselfish & Daybloom) | (@calamity & Blood Orb & Alchemy Table));
+Featherfall Potion;                 ;                                           Bottled Water & ((Bottle & Daybloom & Blinkroot & Feather) | (@calamity & Blood Orb & Alchemy Table));
+Researchsanity - Mysterious Circuitry [Calamity]; Research | Calamity;          Mysterious Circuitry & 25_Research;
+Researchsanity - Dubious Plating [Calamity]; Research | Calamity;               Dubious Plating & 25_Research;
+Researchsanity - Laboratory Plating [Calamity]; Research | Calamity;            Laboratory Plating & 100_Research_Til;
+Researchsanity - Cinderplate [Calamity]; Research | Calamity | SphereOneResearch; Cinderplate & 100_Research_Til;
+Researchsanity - Navyplate [Calamity]; Research | Calamity;                     Navyplate & 100_Research_Til;
+Researchsanity - Onyxplate [Calamity]; Research | Calamity;                     Onyxplate & 100_Research_Til;
+Researchsanity - Elumplate [Calamity]; Research | Calamity;                     Elumplate & 100_Research_Til;
+Researchsanity - Havocplate [Calamity]; Research | Calamity;                    Havocplate & 100_Research_Til;
+Researchsanity - Plagueplate [Calamity]; Research | Calamity;                   Plagueplate & 100_Research_Til;
+Researchsanity - Lab Turret [Calamity]; Research | Calamity;                    Lab Turret & 1_Research_Oth;
+Researchsanity - Onyx Turret [Calamity]; Research | Calamity;                   Onyx Turret & 1_Research_Oth;
+Researchsanity - Water Turret [Calamity]; Research | Calamity;                  Water Turret & 1_Research_Oth;
 Researchsanity - Starfury;          Research | SphereOneResearch;               Starfury & 1_Research_Wep;
 Researchsanity - Calming Potion;    Research;                                   Calming Potion & 20_Research;
 Researchsanity - Featherfall Potion; Research | SphereOneResearch;              Featherfall Potion & 20_Research;
 
 // Underground
 Underground;                        ;                                           @depth(1);
-Undercavern;                        ;                                           @depth(2) | (~@depth_safety & @depth(1));  // used for events that could be accessed in underground or caverns based on worldgen
-Gold Chests;                        ;                                           @rare | Underground; // what
+Undercavern;                        ;                                           @depth(2) | (@depth_unsafe(1) & @depth(1));  // used for events that could be accessed in underground or caverns based on worldgen
 Watch Your Step!;                   Achievement;                                Underground;
 Throwing Lines;                     Achievement;                                Underground;
 Torch God;                          Location | Item(Reward: Torch God's Favor); Underground;
@@ -227,90 +300,109 @@ Ancient Bone Dust;                  Calamity;                                   
 Depth Meter;
 Compass;
 Hey! Listen!;                       Achievement;                                Underground;
-I Am Loot!;                         Achievement;                                Gold Chests;
+I Am Loot!;                         Achievement;                                Underground; // remember, Gold Chests cannot be crafted.
 Magic Mirror;
 Iron Ore;                           ;                                           @rare | Underground; // Just in case of worlds with no spawns.
 Iron Bar;                           ;                                           (Iron Ore & Furnace) | @rare; // Same as Iron Ore, but with surface chest Iron.
 Chain;                              ;                                           Iron Bar & Anvil;
+Bucket;                             ;                                           Iron Bar & Anvil;
+Water Bucket;                       ;                                           Bucket | (Shimmer & Honey Bucket);
 Anvil;                              ;                                           Iron Bar;
 Sawmill;                            ;                                           Chain & Iron Bar;
 Loom;                               ;                                           Sawmill;
-Cobweb; // Likely logically relevant for Depth Randomization. Anything requiring Cobweb/Silk is not Sphere One if Depth Randomization is on.
+Cobweb;                             ;                                           Underground;
 Silk;                               ;                                           Loom & Cobweb;
-Life Crystal;                       Health;                                     Underground | (Regular Fishing) | (Nurse & @fargo);
-Heart Breaker;                      Achievement;                                #Life Crystal;
-Nurse;                              Npc;                                        Merchant;
+Life Crystal;                       Health;                                     Underground | (Regular Fishing) | (Nurse & @fargo); // Nurse can be killed in Fargo's to get at a 20% chance.
+Heart Breaker;                      Achievement;                                Underground; // Needs testing as to whether Repaired Life Crystals count for this.
+Nurse;                              Npc;                                        Merchant & Life Crystal;
 The Frequent Flyer;                 Not Calamity Getfixedboi | Achievement;     Nurse;
-Feast of Midas;                     Achievement | Rare;                         Any Bug Net;
+Feast of Midas;                     Achievement | Rare;                         Any Bug Net; // May also require Cooking Pot later down the line.
 Hold on Tight!;                     Achievement | Early;
-Feller of Evergreens;               Calamity;
-Gold Ore;
+Silver Ore;                         ;                                           Undercavern;
+Silver Bar;                         ;                                           Silver Ore & Furnace;
+Feller of Evergreens;               Calamity;                                   Silver Bar & Rich Mahogany;
+Ruby;                               ;                                           Undercavern; // All gems can be gotten from Granite Cave Geodes, regardless of Calamity. Needs testing.
+Gold Ore;                           ;                                           Undercavern | @calamity;
 Gold Bar;                           ;                                           Gold Ore & Furnace;
 Gold Hammer;                        Hammer(55);                                 Gold Bar & Anvil;
 Gold Pickaxe;                       Pickaxe(55);                                Gold Bar & Anvil;
 Gold Watch;                         ;                                           Gold Bar; // Work Bench
-Like a Boss;                        Achievement;
-Hermes Boots;
-Jeepers Creepers;                   Achievement;
-Stylist;                            Npc;
-Funkytown;                          Achievement;
-Deceiver of Fools;                  Achievement | Rare;
-Metal Detector;
-Dead Men Tell No Tales;             Achievement;
+Gold Crown;                         ;                                           Gold Bar & Ruby & Anvil;
+Slime Crown;                        ;                                           Gold Crown & Altar;
+Suspicious Looking Eye;             ;                                           Lens & Altar;
+Like a Boss;                        Achievement;                                Slime Crown | Suspicious Looking Eye | Evil Boss Summoning Item | Abeemination | Deer Thing | Gelatin Crystal | Mechanical Eye | Mechanical Worm | Mechanical Skull; // Check to see if Fargo methods of summoning bosses work for getting these.
+Hermes Boots;                       ;                                           Underground | Regular Fishing;
+Dead Men Tell No Tales;             Achievement;                                Underground;
+Shoe Spikes;                        ;                                           Undercavern | (Shimmer & Climbing Claws) | (Shimmer & Tiger Climbing Gear); // Check the Tiger Climbing Gear combination with Calamity.
 Bulldozer;                          Achievement | Grindy;
-Extractinator;
-Silt;
-Glowing Mushroom;
-Armored Cavefish;                   ;                                           Regular Fishing; // Can be gotten in any non-Surface, non-Space layer.
-Stinkfish;                          ;                                           Regular Fishing;
-Specular Fish;                      ;                                           Regular Fishing; // Requires Underground or lower for Depth Randomization.
+Extractinator;                      ;                                           Undercavern | (@rare & Golden Crate);
+Silt;                               ;                                           Underground; // Might not be 200 in small worlds??
+Underground Mushroom Biome;         ;                                           Undercavern | (Underground & Mushroom Grass Seeds); // Does every world have one in Underground? Just being safe.
+Glowing Mushroom;                   ;                                           Underground Mushroom Biome | Mushroom Grass Seeds; // Calamity adds Mushrooms to the sky, so (@calamity & @rare) combo added when needed.
+Mushroom Grass Seeds;               ;                                           Underground Mushroom Biome | (Shimmer & Jungle Grass Seeds); // Calamity adds Mushrooms to the sky, so see above. Also when 1.4.5, (Extractinator & Poo & @rare).
+Funkytown;                          Achievement;                                Mushroom Grass Seeds; // May need to be revisited if Mud is unavailable Sphere One.
+Night Vision Helmet;                ;                                           Undercavern;
+Armored Cavefish;                   ;                                           Regular Fishing & Underground;
+Stinkfish;                          ;                                           Regular Fishing & Underground;
+Specular Fish;                      ;                                           Regular Fishing & Underground;
 Healing Potion;                     ;                                           (Lesser Healing Potion & Glowing Mushroom) | Regular Fishing | (Merchant & Wall of Flesh) | #Deerclops | #Skeletron | #Wall of Flesh | (@calamity & (#The Hive Mind | #The Perforators | #The Slime God));
 Mana Potion;                        ;                                           (Lesser Mana Potion & Glowing Mushroom) | Regular Fishing | (Merchant & Wall of Flesh);
-Dangersense Potion;                 ;                                           Bottled Water & ((Bottle & Shiverthorn & Cobweb) | (Blood Orb & Alchemy Table));
-Endurance Potion;                   ;                                           Bottled Water & ((Bottle & Armored Cavefish & Blinkroot) | (Blood Orb & Alchemy Table));
-Ironskin Potion;                    ;                                           Bottled Water & ((Bottle & Daybloom & Iron Ore) | (Blood Orb & Alchemy Table));
-Shine Potion;                       ;                                           Bottled Water & ((Bottle & Daybloom & Glowing Mushroom) | (Blood Orb & Alchemy Table));
-Spelunker Potion;                   ;                                           Bottled Water & ((Bottle & Blinkroot & Moonglow & Gold Ore) | (Blood Orb & Alchemy Table));
-Stink Potion;                       ;                                           Bottled Water & ((Bottle & Stinkfish & Deathweed) | (Blood Orb & Alchemy Table));
-Recall Potion;                      ;                                           Bottled Water & Bottle & Specular Fish & Daybloom;
+Dangersense Potion;                 ;                                           Bottled Water & ((Bottle & Shiverthorn & Cobweb) | (@calamity & Blood Orb & Alchemy Table));
+Endurance Potion;                   ;                                           Bottled Water & ((Bottle & Armored Cavefish & Blinkroot) | (@calamity & Blood Orb & Alchemy Table));
+Ironskin Potion;                    ;                                           Bottled Water & ((Bottle & Daybloom & Iron Ore) | (@calamity & Blood Orb & Alchemy Table));
+Shine Potion;                       ;                                           Bottled Water & ((Bottle & Daybloom & Glowing Mushroom) | (@calamity & Blood Orb & Alchemy Table));
+Spelunker Potion;                   ;                                           Bottled Water & ((Bottle & Blinkroot & Moonglow & Gold Ore) | (@calamity & Blood Orb & Alchemy Table));
+Stink Potion;                       ;                                           Bottled Water & ((Bottle & Stinkfish & Deathweed) | (@calamity & Blood Orb & Alchemy Table));
+Recall Potion;                      ;                                           Bottled Water & Bottle & Specular Fish & Daybloom; // Add other ways of getting
 Wormhole Potion;                    ;                                           Bottled Water & Bottle & Specular Fish & Blinkroot;
-Researchsanity - Healing Potion;    Research | SphereOneResearch;               Healing Potion & 30_Research;
+Researchsanity - Night Vision Helmet; Research;                                 Night Vision Helmet & 1_Research_Oth;
+Researchsanity - Healing Potion;    Research | SphereOneResearch;               Healing Potion & 30_Research; // Is Sphere One because of boss drops.
 Researchsanity - Mana Potion;       Research;                                   Mana Potion & 30_Research;
-Researchsanity - Dangersense Potion; Research | SphereOneResearch;              Dangersense Potion & 20_Research;
+Researchsanity - Dangersense Potion; Research;                                  Dangersense Potion & 20_Research;
 Researchsanity - Endurance Potion;  Research;                                   Endurance Potion & 20_Research;
 Researchsanity - Ironskin Potion;   Research | SphereOneResearch;               Ironskin Potion & 20_Research;
 Researchsanity - Shine Potion;      Research | SphereOneResearch;               Shine Potion & 20_Research;
-Researchsanity - Spelunker Potion;  Research | SphereOneResearch;               Spelunker Potion & 20_Research;
+Researchsanity - Spelunker Potion;  Research;                                   Spelunker Potion & 20_Research;
 Researchsanity - Stink Potion;      Research;                                   Stink Potion & 20_Research;
 Researchsanity - Recall Potion;     Research;                                   Recall Potion & 20_Research;
-Researchsanity - Wormhole Potion;   Research;                                   Wormhole Potion & 20_Research;\
+Researchsanity - Wormhole Potion;   Research;                                   Wormhole Potion & 20_Research;
 // Red Potion excluded for... somewhat obvious reasons.
 
 // Cavern
-Obsidian;                           ;                                           @pickaxe(55);
+Cavern;                             ;                                           @depth(2);
+Any Lava;                           ;                                           Cavern | Lava Bucket; // Might be another way to get lava? Idk.
+Lava Bucket;                        ;                                           (Bucket & Any Lava) | (Shimmer & Water Bucket);
+Spider Nest;                        ;                                           Cavern;
+Jeepers Creepers;                   Achievement;                                Spider Nest;
+Stylist;                            Npc;                                        Spider Nest;
+Nymph;                              ;                                           Cavern;
+Metal Detector;                     ;                                           Nymph;
+Deceiver of Fools;                  Achievement | Rare;                         Nymph;
+Obsidian;                           ;                                           (Cavern & @pickaxe(55)) | (Shimmer & @calamity & Blood Moon);
 Obsidian Skull;                     ;                                           Obsidian;
 Raider's Talisman;                  Calamity;                                   Obsidian;
-There are Some Who Call Him...;     Achievement | Rare;
-Lava Charm;
-Demonite Ore;                       ;                                           @pickaxe(55) | (@fargo & Demolitionist & Plantera) | #Eye of Cthulhu | #Evil Boss; // Might be logically relevant for Depth Randomization, but then again you can summon Eye of Cthulhu or Eater of Worlds and get it that way.
+There are Some Who Call Him...;     Achievement | Rare;                         Cavern;
+Lava Charm;                         ;                                           Cavern;
+Demonite Ore;                       ;                                           (Cavern & @pickaxe(55)) | (@fargo & Demolitionist & Plantera) | #Eye of Cthulhu | #Evil Boss; // You can summon Eye of Cthulhu or Eater of Worlds and get it that way.
 Demonite Bar;                       ;                                           Demonite Ore;
 Evil Sword;                         ;                                           Demonite Bar;
 Coin of Deceit;                     Calamity;                                   Demonite Bar | (Shimmer & Ruin Medallion);
-Researchsanity - Obsidian Skull;    Research | SphereOneResearch;               Obsidian Skull & 1_Research_Acc;
+Researchsanity - Obsidian;          Research;                                   Obsidian & 100_Research_Til;
+Researchsanity - Obsidian Skull;    Research;                                   Obsidian Skull & 1_Research_Acc;
 Researchsanity - Coin of Deceit [Calamity]; Research | SphereOneResearch | Calamity; Coin of Deceit & 1_Research_Acc;
 
 // Underground Ice
-Ice Skates; // Can be found in underground chests, OR fished for on the surface with Regular Fishing.
-Flinx Fur;
+Ice Skates;                         ;                                           Undercavern | Regular Fishing | (@calamity & Flinx Fur & Iron Bar); // Can be found in underground chests, OR fished for on the surface with Regular Fishing, OR crafted with Calamity.
+Flinx Fur;                          ;                                           Underground; // Ice enemies spawn slightly above the cavern layer
 Flinx Fur Coat;                     Armor Minions(1);                           Silk & Flinx Fur & Gold Bar;
 Slush;
 
 // Underground Desert
-Stormlion Mandible;                 Calamity;
-Golfer;                             Npc;
-Desert Fossil;
-Amber; // Sphere One without Depth Randomization. It needs either finding it in Underground Desert, or finding an Extractinator plus Silt/Slush/Fossil, which can only be found Underground.
-# party girl
+Stormlion Mandible;                 Calamity;                                   Underground;
+Golfer;                             Npc;                                        Underground;
+Desert Fossil;                      ;                                           Underground;
+Amber;                              ;                                           Underground; // Sphere One without Depth Randomization. It needs either finding it in Underground Desert, or finding an Extractinator plus Silt/Slush/Fossil, which can only be found Underground. So overall, Underground.
+// # party girl (why did having this here break a bunch of things?? idk but i commented it)
 Party Girl;                         Npc;                                        @npc(14);
 Jolly Jamboree;                     Achievement;                                Party Girl;
 Cool Slime;                         Pet;                                        Party Girl;
@@ -320,91 +412,107 @@ Balloon Bookcase;                   ;                                           
 Balloon Dresser;                    ;                                           Silly Balloon & Sawmill;
 Balloon Piano;                      ;                                           Silly Balloon & Book & Bone & Sawmill;
 Balloon Work Bench;                 ;                                           Silly Balloon;
-Crate Potion;                       ;                                           Bottled Water & ((Bottle & Amber & Moonglow & Shiverthorn & Waterleaf) | (Blood Orb & Alchemy Table));
-Researchsanity - Balloon Bed;       ;                                           Balloon Bed;
-Researchsanity - Balloon Bookcase;  ;                                           Balloon Bookcase;
-Researchsanity - Balloon Dresser;   ;                                           Balloon Dresser;
-Researchsanity - Balloon Piano;     ;                                           Balloon Piano;
-Researchsanity - Balloon Work Bench; ;                                          Balloon Work Bench;
+Crate Potion;                       ;                                           Bottled Water & ((Bottle & Amber & Moonglow & Shiverthorn & Waterleaf) | (@calamity & Blood Orb & Alchemy Table));
+Researchsanity - Balloon Bed;       Research;                                   Balloon Bed;
+Researchsanity - Balloon Bookcase;  Research;                                   Balloon Bookcase;
+Researchsanity - Balloon Dresser;   Research;                                   Balloon Dresser;
+Researchsanity - Balloon Piano;     Research;                                   Balloon Piano;
+Researchsanity - Balloon Work Bench; Research;                                  Balloon Work Bench;
 Researchsanity - Crate Potion;      Research | SphereOneResearch;               Crate Potion & 20_Research;
 
 // Sunken Sea
-Sea Prism;                          Calamity;
-Navyplate;                          Calamity;                                   Sea Prism & Obsidian;
+Sunken Sea;                         Calamity;                                   Cavern;
+Sea Prism;                          Calamity;                                   Sunken Sea;
 
 // Underground Jungle
-Anklet of the Wind;
-Feral Claws;
-Stinger;
-Jungle Spores;
-Vine;
+Anklet of the Wind;                 ;                                           Undercavern | Regular Fishing;
+Feral Claws;                        ;                                           Undercavern | Regular Fishing;
+Stinger;                            ;                                           Underground;
+Jungle Spores;                      ;                                           Cavern;
+Vine;                               ;                                           Underground;
 Blade of Grass;                     ;                                           Stinger & Jungle Spores & Vine;
-Nature's Gift;
-Bezoar;
-Bottled Honey;                      ;                                           Bottle;
-Honey Block;
-Crispy Honey Block;                 ;                                           Honey Block; // And either lava or a Furnace. For Depth Randomization. Again.
-Variegated Lardfish;                ;                                           Regular Fishing;
-Fishing Potion;                     ;                                           Bottled Water & ((Bottle & Crispy Honey Block & Waterleaf) | (Blood Orb & Alchemy Table));
-Summoning Potion;                   Minions(1);                                 Bottled Water & ((Bottle & Variegated Lardfish & Moonglow) | (Blood Orb & Alchemy Table));
-Boomstick; // Can be gotten on surface Jungle by fishing. No logic needed.
-Researchsanity - Stinger;           Research | SphereOneResearch;               Stinger & 25_Research;
-Researchsanity - Jungle Spores;     Research | SphereOneResearch;               Jungle Spores & 25_Research;
-Researchsanity - Vine;              Research | SphereOneResearch;               Vine & 5_Research;
-Researchsanity - Blade of Grass;    Research | SphereOneResearch;               Blade of Grass & 1_Research_Wep;
-Researchsanity - Boomstick;         Research | SphereOneResearch;               Boomstick & 1_Research_Wep;
-Researchsanity - Honey Block;       Research | SphereOneResearch;               Honey Block & 100_Research_Til;
-Researchsanity - Crispy Honey Block; Research | SphereOneResearch;              Crispy Honey Block & 100_Research_Til;
-Researchsanity - Fishing Potion;    Research | SphereOneResearch;               Fishing Potion & 20_Research;
+Nature's Gift;                      ;                                           Underground;
+Bezoar;                             ;                                           Underground;
+Bottled Honey;                      ;                                           (Undercavern | Honey Bucket) & Bottle;
+Honey Bucket;                       ;                                           Undercavern | (Shimmer & Lava Bucket);
+Honey Block;                        ;                                           (Undercavern | Honey Bucket);
+Crispy Honey Block;                 ;                                           @getfixedboi | (Honey Block & (Furnace | Any Lava));
+Hive;                               ;                                           Undercavern | ((Honey Block | Crispy Honey Block) & Shimmer); // The tile.
+Variegated Lardfish;                ;                                           Underground & Regular Fishing;
+Fishing Potion;                     ;                                           Bottled Water & ((Bottle & Crispy Honey Block & Waterleaf) | (@calamity & Blood Orb & Alchemy Table));
+Summoning Potion;                   Minions(1);                                 Bottled Water & ((Bottle & Variegated Lardfish & Moonglow) | (@calamity & Blood Orb & Alchemy Table));
+Boomstick;                          ;                                           Undercavern | Regular Fishing; // Fished on surface, or found in chest.
+Researchsanity - Stinger;           Research;                                   Stinger & 25_Research;
+Researchsanity - Jungle Spores;     Research;                                   Jungle Spores & 25_Research;
+Researchsanity - Vine;              Research;                                   Vine & 5_Research;
+Researchsanity - Blade of Grass;    Research;                                   Blade of Grass & 1_Research_Wep;
+Researchsanity - Boomstick;         Research;                                   Boomstick & 1_Research_Wep;
+Researchsanity - Bezoar;            Research;                                   Bezoar & 1_Research_Acc;
+Researchsanity - Honey Block;       Research;                                   Honey Block & 100_Research_Til;
+Researchsanity - Crispy Honey Block; Research;                                  Crispy Honey Block & 100_Research_Til;
+Researchsanity - Variegated Lardfish; Research;                                 Variegated Lardfish & 3_Research;
+Researchsanity - Fishing Potion;    Research;                                   Fishing Potion & 20_Research;
 Researchsanity - Summoning Potion;  Research;                                   Summoning Potion & 20_Research;
 
 // The Aether
-Aether;
+Aether;                             ;                                           Undercavern;
 A Shimmer In The Dark;              Achievement;                                Aether;
-Shimmer;                            Shimmer;                                    Aether & @shimmer_skips;
+Shimmer;                            ;                                           Aether & @shimmer_skips;
+Vital Crystal;                      ;                                           Aether & Life Crystal; // See Chromatic Cloak. Plus, these ones aren't "skips" per se.
+Arcane Crystal;                     ;                                           Aether & Mana Crystal;
+Ambrosia;                           ;                                           Aether; // Technically needs any axe.
+Shimmer Gun;                        ;                                           Aether & Slime Gun;
+Researchsanity - Vital Crystal;     Research;                                   Vital Crystal & 1_Research_Oth;
+Researchsanity - Arcane Crystal;    Research;                                   Arcane Crystal & 1_Research_Oth;
+Researchsanity - Ambrosia;          Research;                                   Ambrosia & 1_Research_Oth;
+Researchsanity - Shimmer Gun;       Research;                                   Shimmer Gun & 1_Research_Oth;
 
 // Underworld
-It's Getting Hot in Here;           Achievement;
-Rock Bottom;                        Achievement;
-Obsidian Rose;
-Havocplate;                         Calamity;
-Magma Stone;
-Fireblossom; // Likely logically relevant for Depth Randomization. Have it require (Hell Elevation | Herb Bag).
-Can Access Hellforge; // Different from the Hellforge event, because picking it up has different requirements. Depth Randomization valuable too.
+Underworld;                         ;                                           @depth(3);
+It's Getting Hot in Here;           Depth | Depth Achievement;                  Underworld;
+Rock Bottom;                        Depth | Depth Achievement;                  Underworld;
+Obsidian Rose;                      ;                                           Underworld;
+Magma Stone;                        ;                                           Underworld;
+Fireblossom;                        ;                                           Underworld | Herb Bag;
+Can Access Hellforge;               ;                                           Underworld; // Different from the Hellforge event, because picking it up has different requirements.
 Obsidian Skull Rose;                ;                                           Tinkerer's Workshop & Lava Charm & Obsidian Skull & Obsidian Rose;
-Biome Sight Potion;                 ;                                           Bottled Water & ((Bottle & Fireblossom & Blinkroot & Moonglow & Grass Seeds) | (Blood Orb & Alchemy Table));
-Gravitation Potion;                 ;                                           Bottled Water & ((Bottle & Fireblossom & Deathweed & Blinkroot & Feather) | (Blood Orb & Alchemy Table));
-Obsidian Skin Potion;               ;                                           Bottled Water & ((Bottle & Fireblossom & Waterleaf & Obsidian) | (Blood Orb & Alchemy Table));
-Gender Change Potion;               ;                                           Bottled Water & ((Bottle & Daybloom & Moonglow & Blinkroot & Waterleaf & Deathweed & Shiverthorn & Fireblossom) | (Blood Orb & Alchemy Table));
-Potion of Return;                   ;                                           ((Bottle & Recall Potion & Obsidifish) | (Bottled Water & Blood Orb & Alchemy Table));
+Biome Sight Potion;                 ;                                           Bottled Water & ((Bottle & Fireblossom & Blinkroot & Moonglow & Grass Seeds) | (@calamity & Blood Orb & Alchemy Table));
+Gravitation Potion;                 ;                                           Bottled Water & ((Bottle & Fireblossom & Deathweed & Blinkroot & Feather) | (@calamity & Blood Orb & Alchemy Table));
+// TODO: Get recipes for Crates!!!
+Obsidian Skin Potion;               ;                                           Bottled Water & ((Bottle & Fireblossom & Waterleaf & Obsidian) | (@calamity & Blood Orb & Alchemy Table));
+Gender Change Potion;               ;                                           Bottled Water & ((Bottle & Daybloom & Moonglow & Blinkroot & Waterleaf & Deathweed & Shiverthorn & Fireblossom) | (@calamity & Blood Orb & Alchemy Table));
+Potion of Return;                   ;                                           ((Bottle & Recall Potion & Obsidifish) | (Bottled Water & @calamity & Blood Orb & Alchemy Table));
+Researchsanity - Fireblossom;       Research;                                   Fireblossom & 25_Research;
 Researchsanity - Obsidian Skull Rose; Research;                                 Obsidian Skull Rose & 1_Research_Acc;
-Researchsanity - Biome Sight Potion; Research | SphereOneResearch;              Biome Sight Potion & 20_Research;
-Researchsanity - Gravitation Potion; Research | SphereOneResearch;              Gravitation Potion & 20_Research;
-Researchsanity - Obsidian Skin Potion; Research | SphereOneResearch;            Obsidian Skin Potion & 20_Research;
-Researchsanity - Gender Change Potion; Research | SphereOneResearch;            Gender Change Potion & 20_Research;
-Researchsanity - Potion of Return;  Research | SphereOneResearch;               Potion of Return & 20_Research;
+Researchsanity - Biome Sight Potion; Research;                                  Biome Sight Potion & 20_Research;
+Researchsanity - Gravitation Potion; Research;                                  Gravitation Potion & 20_Research;
+Researchsanity - Obsidian Skin Potion; Research;                                Obsidian Skin Potion & 20_Research;
+Researchsanity - Gender Change Potion; Research;                                Gender Change Potion & 20_Research;
+Researchsanity - Potion of Return;  Research;                                   Potion of Return & 20_Research;
 
 // Evil
-Smashing, Poppet!;                  Achievement;
-Arms Dealer;                        Npc;
-Leading Landlord;                   Achievement | Not Getfixedboi;              (Nurse & Arms Dealer) | (Demolitionist & Tavernkeep) | (Zoologist & (Witch Doctor | Party Girl)) | (Painter & Dryad) | (Golfer & (Angler | Wizard)) | (Stylist & Dye Trader) | (Goblin Tinkerer & Mechanic) | (Clothier & Truffle) | (Party Girl & Wizard) | (Merchant & Tax Collector) | (Truffle & Guide) | (Pirate & Angler) | (Steampunker & Cyborg); // The logic is way more complex; this doesn't account for three NPC setups
+Altar;                              ;                                           Underground;
+Orb;                                ;                                           Cavern | (Underground & @depth_unsafe(2));
+Smashing, Poppet!;                  Achievement;                                Orb;
+Arms Dealer;                        Npc;                                        Orb | Boomstick | #Wall of Flesh;  // rough gun logic
+Leading Landlord;                   Achievement | Not Getfixedboi;              (Nurse & Arms Dealer) | (Demolitionist & Tavernkeep & Underground) | (Zoologist & (Witch Doctor | Party Girl)) | (Painter & Dryad) | (Golfer & (Angler | Wizard)) | (Stylist & Dye Trader) | (Goblin Tinkerer & Mechanic) | (Clothier & Truffle) | (Party Girl & Wizard) | (Merchant & Tax Collector) | (Truffle & Guide) | (Pirate & Angler) | (Steampunker & Cyborg); // The logic is way more complex; this doesn't account for three NPC setups
 Completely Awesome;                 Achievement;                                Arms Dealer;
 Illegal Gun Parts;                  ;                                           Arms Dealer | (Shimmer & Flamethrower);
-Unholy Arrow; // Dropped from pots in hardmode, but craftable with Sphere 1 materials regardless.
+Unholy Arrow;                       ;                                           Wall of Flesh | #Eye of Cthulhu; // Dropped from pots in hardmode, but craftable with Sphere 1 materials regardless or dropped from Eye of Cthulhu.
 Researchsanity - Unholy Arrow;      Research | SphereOneResearch;               Unholy Arrow & 1_Research_Wep;
 Researchsanity - Illegal Gun Parts; Research;                                   Illegal Gun Parts & 1_Research_Oth;
 
 // Abyss
-Ink Bomb;                           Calamity;
-Abyss Layer 2;                      Calamity;                                   Sea King | Tinkerer's Workshop | Victide Armor | #Aquatic Scourge | (Aquatic Heart & Skeletron); // Sea King gives you immunity, Tinkerer's Workshop for diving gear, aquatic scourge for aquatic emblem, leviathan and anahita for Aquatic heart
+Abyss Layer 2;                      Calamity;                                   Cavern & (Sea King | Tinkerer's Workshop | Victide Armor | #Aquatic Scourge | (Aquatic Heart & Skeletron)); // Sea King gives you immunity, Tinkerer's Workshop for diving gear, aquatic scourge for aquatic emblem, leviathan and anahita for Aquatic heart. Come back later for making these be split into items.
+Ink Bomb;                           Calamity;                                   Abyss Layer 2;
 Planty Mush;                        Calamity;                                   Abyss Layer 2 | Regular Fishing;
 Researchsanity - Planty Mush [Calamity]; Research | Calamity;                   Planty Mush & 1_Research_Oth;
 
 // King Slime
 Trojan Squirrel;                    Fargo | Location | Item;                    @health(1);
-King Slime;                         Location | Item;                            @health(1);
+King Slime;                         Location | Item;                            (Altar | @time) & @health(1);
 Sticky Situation;                   Not Getfixedboi | Achievement | Time;
-The Cavalry;                        Achievement;
+The Cavalry;                        Achievement;                                Regular Fishing | #King Slime;
 Solidifier;                         ;                                           #King Slime;
 Slime Block;                        ;                                           Solidifier;
 Slime Block Wall;                   ;                                           Slime Block;
@@ -414,6 +522,7 @@ Slime Block Silk Furniture;         ;                                           
 Nerdy Slime;                        Pet;                                        #King Slime;
 Mutant NPC;                         Fargo;                                      #King Slime;
 Royal Gel;                          ;                                           #King Slime;
+Slime Gun;                          ;                                           #King Slime;
 Researchsanity - Solidifier;        Research | SphereOneResearch;               Solidifier & 1_Research_Oth;
 Researchsanity - Royal Gel;         Research | SphereOneResearch;               Royal Gel & 1_Research_Acc;
 Researchsanity - Slime Block;       Research | SphereOneResearch;               Slime Block & 100_Research_Til;
@@ -425,9 +534,10 @@ Researchsanity - Slime Door;        Research | SphereOneResearch;               
 Researchsanity - Slime Sofa;        Research | SphereOneResearch;               Slime Block Silk Furniture & 1_Research_Oth;
 
 // Desert Scourge
-Desert Scourge;                     Calamity | Location | Item;                 @health(1);
+Desert Scourge;                     Calamity | Location | Item;                 @health(1) & Underground;
 Pearl Shard;                        Calamity;                                   #Desert Scourge;
 Sea Remains;                        Calamity;                                   Pearl Shard;
+// Note to self: No more Angling Kits. They were removed, sadly.
 Reefclaw Hamaxe;                    Calamity | Hammer(60);                      Sea Remains;
 Victide Armor;                      Calamity | Armor Minions(1);                Sea Remains;
 Sandstorm;                          ;                                           ~@calamity | Desert Scourge;
@@ -437,42 +547,52 @@ Researchsanity - Sea Remains [Calamity]; Research | Calamity | SphereOneResearch
 
 // Giant Clam
 // (Note to self: Add Sea King shop stuff here for Researchsanity. Include post-boss items!)
-Giant Clam;                         Calamity | Location | Item;                 ((@fargo & Sea Prism & Pearl Shard) | Desert Scourge) & @health(1);
-Sea King;                           Calamity;                                   Desert Scourge & Giant Clam;
+Giant Clam;                         Calamity | Location | Item;                 ((@fargo & Pearl Shard & Sea Prism) | Desert Scourge) & Sunken Sea & @health(1); // The @fargo combination is from a Fargo's DLC crafting recipe for the Clam Pearl summon.
+Sea King;                           Calamity;                                   Desert Scourge & Giant Clam; // Does he spawn immediately after beating Giant Clam? If so, maybe still don't count towards logic, cause he probably only lives once.
+Amidas' Trident;                    Calamity;                                   Sea King;
+Enchanted Conch;                    Calamity;                                   Sea King;
+Researchsanity - Amidas' Trident [Calamity]; Research | Calamity;               Amidas' Trident & 1_Research_Wep;
+Researchsanity - Enchanted Conch [Calamity]; Research | Calamity;               Enchanted Conch & 1_Research_Wep;
 
 // Blood Moon
-Blood Moon;                         ;                                           @health(1);
+Blood Moon;                         ;                                           Life Crystal;
 Bloodbath;                          Achievement | Time;                         Blood Moon;
 Blood Orb;                          Calamity;                                   Blood Moon;
 Shark Tooth Necklace;               ;                                           @calamity | Blood Moon;
-Til Death...;                       Achievement | Rare;  // No blood moon requirement, as grooms and brides can spawn in graveyards
-Quiet Neighborhood;                 Achievement | Early;
+Til Death...;                       Achievement | Rare;                         Graveyard | Blood Moon; // Grooms and brides can spawn in graveyards OR blood moons.
+Quiet Neighborhood;                 Achievement | Early;                        Graveyard;
+Graveyard;
+Ecto Mist;                          ;                                           Graveyard;
 Chum Caster;                        ;                                           Blood Moon;
 Surly Slime;                        Pet;                                        Blood Moon;
+Anechoic Coating;                   Calamity;                                   (Bottled Water & Blood Orb & Alchemy Table) | @rare; // Can be gotten from mob drops, but takes a long while to get 20 with that method.
 Researchsanity - Blood Orb [Calamity]; Research | Calamity;                     Blood Orb & 100_Research_NTl;
-Researchsanity - Shark Tooth Necklace; Research;                                Shark Tooth Necklace & 1_Research_Acc; // At Desperandos's request, Blood Moon stuff is to not be placed in Sphere One.
+Researchsanity - Shark Tooth Necklace; Research;                                Shark Tooth Necklace & 1_Research_Acc;
+Researchsanity - Anechoic Coating [Calamity]; Research | Calamity;              Anechoic Coating & 20_Research;
 
 // Eye of Cthulhu
-Eye of Cthulhu;                     Location | Item;                            @health(1);
+Eye of Cthulhu;                     Location | Item;                            ((@fargo & Mutant NPC & Eye of Cthulhu) | Suspicious Looking Eye | (Life Crystal & @time)) & @health(1);
 Dryad;                              Npc;                                        Eye of Cthulhu | Evil Boss | Skeletron;
 Pumpkin Seeds;                      ;                                           Dryad;
-Pumpkin;                            ;                                           Pumpkin Seeds | (Shimmer & Cactus);
+Pumpkin;                            ;                                           Pumpkin Seeds | (Shimmer & Cactus) | Halloween; // Revisit for Holiday Logic.
 Purification Powder;                ;                                           (~@getfixedboi & Dryad) | (Shimmer & Evil Powder);
-Corrupt Seeds; // Technically obtainable from Dryad, but you get it out of EoC's loot, so oh well.
+Corrupt Seeds; // Technically obtainable from (@calamity | (Dryad & Ecto Mist & Wall of Flesh)), but you get it out of Eye of Cthulhu's loot, so oh well.
 Mystic Slime;                       Pet;                                        Purification Powder;
-And Good Riddance!;                 Achievement | Grindy;                       Dryad;
+And Good Riddance!;                 Achievement | Grindy;                       Dryad & Underworld;
 Acid Rain Tier 1;                   Calamity | Location | Item;                 ((@fargo & Abominationn NPC & Acid Rain Tier 1) | (Eye of Cthulhu | Wall of Flesh | Aquatic Scourge)) & @health(1);
 Researchsanity - Pumpkin Seed;      Research;                                   Pumpkin Seeds & 25_Research;
 Researchsanity - Pumpkin;           Research;                                   Pumpkin & 100_Research_Til; // Revisit for Holiday Logic
 Researchsanity - Purification Powder; Research;                                 Purification Powder & 99_Research;
 
 // Crabulon
-Cursed Coffin;                      Fargo | Location | Item;                    @health(1);
-Crabulon;                           Calamity | Location | Item;                 @health(1);
+Cursed Coffin;                      Fargo | Location | Item;                    (Underground | @depth_unsafe(1)) & @health(1);
+Crabulon;                           Calamity | Location | Item;                 Underground & @health(1);
 
 // Evil Boss
-Evil Boss;                          Location | Item;                            @health(1);
+Evil Boss;                          Location | Item;                            ((@fargo & Mutant NPC & Evil Boss) | Evil Boss Summoning Item | Orb) & @health(1);
 Evil Boss Part;                     ;                                           #Evil Boss;
+Evil Powder;                        ;                                           Bottle;
+Evil Boss Summoning Item;           ;                                           Evil Powder & Altar; // and a Sphere 1 material
 Evil Pickaxe;                       Pickaxe(65);                                Evil Boss Part & Demonite Bar;
 Obsidian Armor;                     Armor Minions(1);                           Obsidian & Evil Boss Part & Can Access Hellforge;
 Tavernkeep;                         Npc;                                        Evil Boss;
@@ -480,33 +600,33 @@ Old One's Army Tier 1;              Location | Item;                            
 Meteorite;                          ;                                           (@fargo & Demolitionist & Plantera) | #Evil Boss | Evil Boss | (Shimmer & Meteorite Bar);
 Meteorite Bar;                      ;                                           Meteorite | (Shimmer & Meteor Staff);
 Meteor Hamaxe;                      Hammer(60);                                 Meteorite Bar;
-Hellforge;                          ;                                           @pickaxe(60);
-Hellstone;                          ;                                           (@fargo & Demolitionist & Plantera) | @pickaxe(65) | Wall of Flesh | (Shimmer & (Hellstone Bar | Infernal Suevite)) | (@fargo & #Wall of Flesh); // Last combination is quite grindy.
-Hellstone Bar;                      ;                                           Hellstone | (@fargo & #Wall of Flesh); // Last combination is quite grindy.
-Fiery Greatsword;                   ;                                           Hellstone Bar;
-Molten Hamaxe;                      Hammer(70);                                 Hellstone Bar;
-Molten Pickaxe;                     Pickaxe(100);                               Hellstone Bar;
-Miner for Fire;                     Achievement;                                @pickaxe(100);
-Brimstone Slag;                     Calamity;                                   @pickaxe(100);
-Scorched Bone;                      Calamity;                                   Molten Pickaxe | (@fargo & Lumberjack & Skeletron);
+Hellforge;                          ;                                           Underworld & @pickaxe(60); // Remember to use "Can Access Hellforge" for things that don't need to pick up the Hellforge itself.
+Hellstone;                          ;                                           (@fargo & Demolitionist & Plantera) | (Underworld & (@pickaxe(65) | Wall of Flesh)) | (Shimmer & (Hellstone Bar | Infernal Suevite)); // Can be gotten in 1.4.5 with Obsidian Crate.
+Hellstone Bar;                      ;                                           (Hellstone & Obsidian & Can Access Hellforge); // Can be gotten in 1.4.5 with Obsidian Crate.
+Fiery Greatsword;                   ;                                           Anvil & Hellstone Bar;
+Molten Hamaxe;                      Hammer(70);                                 Anvil & Hellstone Bar;
+Molten Pickaxe;                     Pickaxe(100);                               Anvil & Hellstone Bar;
+Miner for Fire;                     Achievement;                                Molten Pickaxe; // If there's any method to get a Molten Pickaxe without crafting, remember this achievement requires you to CRAFT it.
+Brimstone Slag;                     Calamity;                                   Underworld & @pickaxe(100);
+Scorched Bone;                      Calamity;                                   (Underworld & @pickaxe(100)) | (@fargo & Lumberjack & Skeletron);
+Obsidian Crate;                     ;                                           (Lava Fishing & Underworld) | (@fargo & #Wall of Flesh);
 // Whole lot of fishing logic here.
 Lavaproof Bug Net;                  ;                                           Hellstone Bar & Bug Net;
-Golden Bug Net;                     ;                                           (Angler & Regular Fishing) | (@fargo & Merchant & Angler & Wall of Flesh) | (@fargo & #Duke Fishron); // Banished Baron is a 2% chance.
-Hotline Fishing Hook;               ;                                           (Angler & Regular Fishing) | (@fargo & Merchant & Angler & Wall of Flesh) | (@fargo & (#Duke Fishron | #Banished Baron));
-Golden Fishing Rod;                 ;                                           (Angler & Regular Fishing) | (@fargo & Merchant & Angler & Wall of Flesh) | (@fargo & (#Duke Fishron | #Banished Baron));    // | (@calamity & Angler) is dead sorry. Anyway, Banished Baron is a 0.67% chance.
+Golden Bug Net;                     ;                                           (Angler & Regular Fishing) | (@fargo & Merchant & Angler & Wall of Flesh) | (@fargo & @rare & (#Duke Fishron | #Banished Baron)); // Last combination is quite grindy for these 3, as they are 5.9%, and sometimes rarer for Banished Baron drops.
+Hotline Fishing Hook;               ;                                           (Angler & Regular Fishing) | (@fargo & Merchant & Angler & Wall of Flesh) | (@fargo & @rare & (#Duke Fishron));
+Golden Fishing Rod;                 ;                                           (Angler & Regular Fishing) | (@fargo & Merchant & Angler & Wall of Flesh) | (@fargo & @rare & (#Duke Fishron | #Banished Baron));    // | (@calamity & Angler) is dead sorry.
 Angler Tackle Bag;                  ;                                           High Test Fishing Line & Angler Earring & Tackle Box;
-Lavaproof Fishing Hook;             ;                                           Obsidian Crate | (@fargo & #Wall of Flesh); // Last combination is quite grindy.
-Lavaproof Tackle Bag;               ;                                           Tinkerer's Workshop & ((@fargo & #Duke Fishron) | (Merchant & Angler));
-Any Lava-Fishing Bug Net;           ;                                           Lavaproof Bug Net | Golden Bug Net;
-Any Lava-Fishing Bait;              ;                                           Any Lava-Fishing Bug Net;
-Any Lava-Fishing Rod;               ;                                           Hotline Fishing Hook | Golden Fishing Rod;
-Any Lava-Fishing Accessory;         ;                                           Lavaproof Fishing Hook | Lavaproof Tackle Bag | Angler Enchantment | Trawler Soul | Soul of Dimensions | Soul of Eternity;
-Lava Fishing;                       ;                                           @fishing & (Any Lava-Fishing Bug Net | (Regular Fishing & (Any Lava-Fishing Rod | Any Lava-Fishing Accessory))); // Doesn't have to be in Hell, just in Lava. So the Depth Logic should be (existing stuff & (Lava Bucket)).
+Lavaproof Fishing Hook;             ;                                           Obsidian Crate;
+Lavaproof Tackle Bag;               ;                                           Tinkerer's Workshop & Angler Tackle Bag & Lavaproof Fishing Hook;
+Any Lava-Fishing Bug Net;           ;                                           @fishing & (Lavaproof Bug Net | Golden Bug Net);
+Any Lava-Fishing Bait;              ;                                           @fishing & Any Lava-Fishing Bug Net;
+Any Lava-Fishing Rod;               ;                                           @fishing & (Hotline Fishing Hook | Golden Fishing Rod | (@calamity & The Devourer of Cods));
+Any Lava-Fishing Accessory;         ;                                           @fishing & (Lavaproof Fishing Hook | Lavaproof Tackle Bag);
+Lava Fishing;                       ;                                           @fishing & Any Lava & ((Any Lava-Fishing Bug Net & Any Fishing Rod) | (Regular Fishing & (Any Lava-Fishing Rod | Any Lava-Fishing Accessory))); // Doesn't have to be in Hell, just in Lava.
 Hot Reels!;                         Achievement;                                Lava Fishing;
 Flarefin Koi;                       ;                                           Lava Fishing; // Doesn't actually need to be in Hell.
 Obsidifish;                         ;                                           Lava Fishing; // Doesn't actually need to be in Hell.
-Obsidian Crate;                     ;                                           Lava Fishing; // Needs Hell access in Depth Randomization.
-Inferno Potion;                     ;                                           (Can Access Shadow Chests In Hell) | (Bottled Water & ((Bottle & Flarefin Koi & Obsidifish & Fireblossom) | (Blood Orb & Alchemy Table)));
+Inferno Potion;                     ;                                           (Can Access Shadow Chests In Hell) | (Bottled Water & ((Bottle & Flarefin Koi & Obsidifish & Fireblossom) | (@calamity & Blood Orb & Alchemy Table)));
 Researchsanity - Obsidian Outlaw Hat; Research;                                 Obsidian Armor & 1_Research_Oth;
 Researchsanity - Obsidian Longcoat; Research;                                   Obsidian Armor & 1_Research_Oth;
 Researchsanity - Obsidian Pants;    Research;                                   Obsidian Armor & 1_Research_Oth;
@@ -524,9 +644,10 @@ Researchsanity - Scorched Bone [Calamity]; Research | Calamity;                 
 Researchsanity - Inferno Potion;    Research;                                   Inferno Potion & 20_Research;
 
 // Goblin Army
-Goblin Army;                        Location | Item;                            @health(1);
-Goblin Tinkerer;                    Npc;                                        Goblin Army;
+Goblin Army;                        Location | Item;                            @health(1) & Orb;
+Goblin Tinkerer;                    Npc;                                        Goblin Army & Cavern;
 Abominationn NPC;                   Fargo;                                      Goblin Army;
+Spiky Ball;                         ;                                           Goblin Army;
 Tinkerer's Workshop;                ;                                           Goblin Tinkerer;
 Mana Flower;                        ;                                           (Tinkerer's Workshop & Nature's Gift & Mana Potion) | (@calamity & (Shimmer & Ethereal Talisman));
 Silencing Sheath;                   Calamity;                                   (Tinkerer's Workshop & Demonite Bar & Evil Boss Part) | (Shimmer & Dark Matter Sheath);
@@ -543,7 +664,9 @@ Boots of the Hero;                  Achievement | Crafting;                     
 Diving Gear;                        ;                                           Tinkerer's Workshop & Diving Helmet & Flipper;
 Frog Flipper;                       ;                                           Tinkerer's Workshop & Flipper & Frog Leg;
 Jellyfish Diving Gear;              ;                                           Tinkerer's Workshop & Diving Gear & Jellyfish Necklace;
-Arctic Diving Gear;                 ;                                           Tinkerer's Workshop & Jellyfish Diving Gear & Ice Skates;
+Arctic Diving Gear;                 ;                                           (Tinkerer's Workshop & Jellyfish Diving Gear & Ice Skates) | (@calamity & Cavern);
+Ultrabright Helmet;                 ;                                           Tinkerer's Workshop & Mining Helmet & Night Vision Helmet;
+Tiger Climbing Gear;                ;                                           (Tinkerer's Workshop & Climbing Claws & Shoe Spikes) | (@calamity & Bandit);
 Researchsanity - Tinkerer's Workshop; Research;                                 Tinkerer's Workshop & 1_Research_Oth;
 Researchsanity - Mana Flower;       Research;                                   Mana Flower & 1_Research_Acc;
 Researchsanity - Silencing Sheath [Calamity]; Research | Calamity;              Silencing Sheath & 1_Research_Acc;
@@ -557,19 +680,23 @@ Researchsanity - GPS;               Research;                                   
 Researchsanity - Goblin Tech;       Research;                                   Goblin Tech & 1_Research_Acc;
 Researchsanity - Fish Finder;       Research;                                   Fish Finder & 1_Research_Acc;
 Researchsanity - Diving Gear;       Research;                                   Diving Gear & 1_Research_Acc;
+Researchsanity - Ultrabright Helmet; Research;                                  Ultrabright Helmet & 1_Research_Oth;
+Researchsanity - Spiky Ball;        Research;                                   Spiky Ball & 99_Research;
+Researchsanity - Tiger Climbing Gear; Research;                                 Tiger Climbing Gear & 1_Research_Acc;
 
 // Queen Bee
-Where's My Honey?;                  Achievement;
-Queen Bee;                          Location | Item;                            @health(1);
+Where's My Honey?;                  Achievement;                                Undercavern;
+Queen Bee;                          Location | Item;                            ((@fargo & Mutant NPC & Queen Bee & Underground) | Undercavern | Abeemination) & @health(1);
+Abeemination;                       ;                                           Honey Block & Stinger & Hive & Bottled Honey; // Pretty much everything needed is in Undercavern.
 Bee Keeper;                         ;                                           #Queen Bee;
 Bee Wax;                            ;                                           #Queen Bee;
-Beenade;                            ;                                           #Queen Bee;
+Beenade;                            ;                                           #Queen Bee; // 75% chance isn't that rare, so it's just marked like this.
 Bee Armor;                          Armor Minions(2);                           Bee Wax;
 Not the Bees!;                      Achievement;                                #Queen Bee & Bee Armor;
 Witch Doctor;                       Npc;                                        Queen Bee;
 Pygmy Necklace;                     Minions(1);                                 Witch Doctor | (@calamity & Statis' Blessing);
-Researchsanity - Bee Wax;           Research | SphereOneResearch;               Bee Wax & 25_Research;
-Researchsanity - Beenade;           Research | SphereOneResearch;               Beenade & 99_Research;
+Researchsanity - Bee Wax;           Research;                                   Bee Wax & 25_Research;
+Researchsanity - Beenade;           Research;                                   Beenade & 99_Research;
 Researchsanity - Pygmy Necklace;    Research;                                   Pygmy Necklace & 1_Research_Acc;
 
 // Calamity Evil Boss
@@ -578,10 +705,11 @@ The Perforators;                    Calamity | Location | Item;                 
 Bloody Vein;                        Calamity;                                   #The Perforators;
 Aerialite Ore;                      Calamity;                                   The Hive Mind | The Perforators | (Shimmer & (Cobalt Ore | Aerialite Bar)); // No pick needed; Aero Slime drops it
 Aerialite Bar;                      Calamity;                                   Aerialite Ore | (Shimmer & Feather Crown);
-Aerial Hamaxe;                      Calamity | Hammer(70);                      Aerialite Bar;
-Skyfringe Pickaxe;                  Calamity | Pickaxe(75);                     Aerialite Bar;
-Aerospec Armor;                     Calamity | Armor Minions(1);                Aerialite Bar;
-Feather Crown;                      Calamity;                                   Aerialite Bar | (Shimmer & Moonstone Crown);
+Aerial Hamaxe;                      Calamity | Hammer(70);                      Aerialite Bar & Anvil;
+Skyline Wings;                      Calamity;                                   Aerialite Bar & Feather & Anvil;
+Skyfringe Pickaxe;                  Calamity | Pickaxe(75);                     Aerialite Bar & Anvil;
+Aerospec Armor;                     Calamity | Armor Minions(1);                Aerialite Bar & Feather & Anvil;
+Feather Crown;                      Calamity;                                   (Gold Crown & Aerialite Bar & Feather & Anvil) | (Shimmer & Moonstone Crown);
 Researchsanity - Aerialite Ore [Calamity]; Research | Calamity;                 Aerialite Ore & 100_Research_Til;
 Researchsanity - Aerialite Bar [Calamity]; Research | Calamity;                 Aerialite Bar & 25_Research;
 Researchsanity - Aerial Hamaxe [Calamity]; Research | Calamity;                 Aerial Hamaxe & 1_Research_Wep;
@@ -589,35 +717,38 @@ Researchsanity - Skyfringe Pickaxe [Calamity]; Research | Calamity;             
 Researchsanity - Feather Crown [Calamity]; Research | Calamity;                 Feather Crown & 1_Research_Acc;
 
 // Skeletron
-Skeletron;                          Location | Item;                            (~@npc_rando | ((@fargo & Mutant NPC & Skeletron) | Clothier)) & @health(1); // If NPCs are shuffled, Skeletron cannot be summoned if Post-Skeletron is received & The Clothier is not
+Skeletron;                          Location | Item;                            @health(1); // Simply put, Post-Skeletron being on manual receive makes the location obtainable on a new world no matter what.
 Clothier;                           Npc;                                        Skeletron;
-Dungeon;                            ;                                           Skeletron;
+Dungeon;                            ;                                           Skeletron & Underground;
 Dungeon Heist;                      Achievement;                                Dungeon;
+Dungeon Crate;                      ;                                           (Regular Fishing & Dungeon) | (@fargo & Skeletron); // TODO: Add methods of getting Dungeon loot via this and Golden Lock Box.
 Bone;                               ;                                           Dungeon | (@calamity & (#Skeletron | (@getfixedboi & #Ravager) | (Shimmer & Mirage Mirror)));
 Mirage Mirror;                      Calamity;                                   (Tinkerer's Workshop & Bone) | (Shimmer & Abyssal Mirror);
 Tally Counter;                      ;                                           Dungeon;
 R.E.K. 3000;                        ;                                           Tinkerer's Workshop & Radar & Tally Counter & Lifeform Analyzer;
 PDA;                                ;                                           Tinkerer's Workshop & GPS & R.E.K. 3000 & Goblin Tech & Fish Finder;
 Cell Phone;                         ;                                           (Tinkerer's Workshop & Magic Mirror & PDA) | (@getfixedboi & @calamity & #Polterghast);
-Black Mirror;                       Achievement | Fishing | Crafting;           Cell Phone;
+Black Mirror;                       Achievement | Crafting;                     Cell Phone; // Come back later to check if it still needs fishing.
 Bewitching Table;                   Minions(1);                                 (@fargo & Witch Doctor & Skeletron) | Dungeon | (Witch Doctor & Wizard) | (Shimmer & Alchemy Table);
 Alchemy Table;                      ;                                           Dungeon | (Shimmer & Bewitching Table);
 Mechanic;                           Npc;                                        Dungeon;
-Wire;                               ;                                           (Mechanic & (~@npc_rando | (@fargo & Dungeon))) | (@calamity & (Shimmer & Electrician's Glove)) | #Mechanic; // In Fargo's Mutant Mod, you can kill the Mechanic for a 20% chance to get Wire. Might be logically relevant for Depth Randomization.
-Decryption Computer;                Calamity;                                   Mysterious Circuitry & Dubious Plating & Wire;
+Wire;                               ;                                           Mechanic | (@calamity & (Shimmer & Electrician's Glove)); // In Fargo's Mutant Mod, you can kill the Mechanic for a 20% chance to get Wire. Might be logically relevant for Depth Randomization.
+Decryption Computer;                Calamity;                                   Mysterious Circuitry & Sunken Sea & Dubious Plating & Wire;
 Actuator;                           ;                                           Mechanic;
-Muramasa;                           ;                                           Dungeon;
-Cobalt Shield;                      ;                                           Dungeon | (@calamity & Cobalt Bar);
+Muramasa;                           ;                                           (Dungeon & (@depth_unsafe(1) | Cavern)) | (@calamity & Aerialite Bar & Bone);
+Cobalt Shield;                      ;                                           (Dungeon & (@depth_unsafe(1) | Cavern)) | (@calamity & Cobalt Bar);
 Obsidian Shield;                    ;                                           Tinkerer's Workshop & Cobalt Shield & Obsidian Skull;
 Elder Slime;                        Pet;                                        Skeletron & Dungeon;
 Bandit;                             Calamity;                                   Skeletron;
 M1 Garand;                          Calamity;                                   Skeletron & Arms Dealer;
 Counter Scarf;                      Calamity;                                   Clothier;
-Golden Key;                         ;                                           Clothier | Dungeon;
+Black Thread;                       ;                                           Clothier;
+Pink Thread;                        ;                                           Clothier;
+Golden Key;                         ;                                           (@calamity & Wall of Flesh & Clothier) | Dungeon;
 Shadow Key;                         ;                                           Golden Key & Dungeon;
-Book;                               ;                                           Dungeon; // Technically possible to get SOME before Dungeon access, but not consistent enough to be in-logic.
-Can Access Shadow Chests In Hell;   ;                                           Shadow Key; // Depth Logic here.
-Titan Potion;                       ;                                           Bottled Water & ((Bottle & Bone & Deathweed & Shiverthorn) | (Blood Orb & Alchemy Table));
+Book;                               ;                                           Dungeon | Wizard; // Technically possible to get SOME before Dungeon access, but not consistent enough to be in-logic.
+Can Access Shadow Chests In Hell;   ;                                           Shadow Key & Underworld; // Depth Logic here.
+Titan Potion;                       ;                                           Bottled Water & ((Bottle & Bone & Deathweed & Shiverthorn) | (@calamity & Blood Orb & Alchemy Table));
 Researchsanity - Bone;              Research;                                   Bone & 99_Research;
 Researchsanity - Mirage Mirror [Calamity]; Research | Calamity;                 Mirage Mirror & 1_Research_Acc;
 Researchsanity - Tally Counter;     Research;                                   Tally Counter & 1_Research_Acc;
@@ -634,74 +765,79 @@ Researchsanity - Cobalt Shield;     Research;                                   
 Researchsanity - Obsidian Shield;   Research;                                   Obsidian Shield & 1_Research_Acc;
 Researchsanity - M1 Garand [Calamity]; Research | Calamity;                     M1 Garand & 1_Research_Wep;
 Researchsanity - Counter Scarf [Calamity]; Research | Calamity;                 Counter Scarf & 1_Research_Acc;
+Researchsanity - Black Thread;      Research;                                   Black Thread & 5_Research;
+Researchsanity - Pink Thread;       Research;                                   Pink Thread & 5_Research;
 Researchsanity - Titan Potion;      Research;                                   Titan Potion & 20_Research;
 
 // Deerclops
 Deer Thing;                         ;                                           Flinx Fur & Demonite Ore & Lens;
-Deerclops;                          Location | Item;                            Deer Thing & @health(1);
+Deerclops;                          Location | Item;                            ((@fargo & Mutant NPC & Deerclops) | Deer Thing | (@time & Life Crystal)) & @health(1);
 
 // The Slime God
-The Slime God;                      Calamity | Location | Item;                 ((@fargo & Mutant NPC & The Slime God) | Blighted Gel) & @health(1);
+The Slime God;                      Calamity | Location | Item;                 ((@fargo & Mutant NPC & The Slime God) | (Blighted Gel & Altar)) & @health(1);
 Purified Gel;                       Calamity;                                   #The Slime God | (Shimmer & Jelly-Charged Battery);
 Jelly-Charged Battery;              Calamity;                                   (Wulfrum Battery & Voltaic Jelly & Purified Gel & Stormlion Mandible) | (Shimmer & Star-Tainted Generator);
 Static Refiner;                     Calamity;                                   Purified Gel & Solidifier;
 Gelpick;                            Calamity | Pickaxe(100);                    Solidifier & Purified Gel & Blighted Gel;
 Statigel Armor;                     Calamity | Armor Minions(1);                Solidifier & Purified Gel & Blighted Gel;
-Night's Edge;                       ;                                           Evil Sword & Muramasa & Blade of Grass & Fiery Greatsword & (~@calamity | Purified Gel);
+Night's Edge;                       ;                                           Altar & Evil Sword & Muramasa & Blade of Grass & Fiery Greatsword & (~@calamity | Purified Gel);
 
 // Wall of Flesh
-Deviantt;                           Fargo | Location | Item | Goal;             @health(1);
+Deviantt;                           Fargo | Location | Item | Goal;             ((Deviantt NPC & Deviantt) | (Altar & Blood Moon)) & @health(1);
 # deviantt
 Deviating Energy;                   Fargo;                                      #Deviantt;
-Wall of Flesh;                      Location | Item(Hardmode) | Goal;           ((@fargo & Mutant NPC & Wall of Flesh) | Guide) & @health(1);
+Wall of Flesh;                      Location | Item(Hardmode) | Goal;           ((@fargo & Mutant NPC & Wall of Flesh) | Guide) & Underworld & @health(1);
 # wall_of_flesh
 Pwnhammer;                          Hammer(80);                                 #Wall of Flesh;
 Badger's Hat;                       ;                                           #Wall of Flesh & #Eye of Cthulhu; // might need testing to see if this works without boss flags.
 Emblem;                             ;                                           #Wall of Flesh | (Shimmer & (Avenger Emblem | (@calamity & (Mechanical Glove | Celestial Emblem | Statis' Blessing))));
 Fast Clock;                         ;                                           Wall of Flesh | (Shimmer & Trifold Map);
-Wizard;                             Npc;                                        Wall of Flesh;
-Titan Glove;                        ;                                           Wall of Flesh | (Shimmer & Power Glove);
+Wizard;                             Npc;                                        Wall of Flesh & Cavern;
+Star Cloak;                         ;                                           Wall of Flesh & Underground;
+Chromatic Cloak;                    ;                                           Aether & Star Cloak; // shimmer is required for this so if you have shimmer skips off then this will most likely fail if I make the logic set to shimmer.
+Titan Glove;                        ;                                           (Wall of Flesh & Underground) | (Shimmer & Power Glove);
 Power Glove;                        ;                                           Tinkerer's Workshop & Titan Glove & Feral Claws;
-Magic Quiver;                       ;                                           Wall of Flesh | (@calamity & Shimmer & Planebreaker's Pouch);
+Magic Quiver;                       ;                                           (Wall of Flesh & Cavern) | (@calamity & Shimmer & Planebreaker's Pouch);
 Hallowed Seeds;                     ;                                           (Wall of Flesh & Dryad) | Holy Water;
-Armor Polish;                       ;                                           Wall of Flesh;
-Adhesive Bandage;                   ;                                           Wall of Flesh;
+Armor Polish;                       ;                                           Wall of Flesh & (Cavern | Dungeon);
+Adhesive Bandage;                   ;                                           (Shimmer & Bezoar) | (Wall of Flesh & (Cavern | @time)) | (Dungeon & Plantera); // Shimmer recipe, Angler Fish, Werewolf, and Rusty Armored Bones.
 Medicated Bandage;                  ;                                           Tinkerer's Workshop & Bezoar & Adhesive Bandage;
 Megaphone;                          ;                                           Wall of Flesh | (Shimmer & Nazar);
-Pocket Mirror;                      ;                                           Wall of Flesh | (Shimmer & Blindfold);
+Pocket Mirror;                      ;                                           (Wall of Flesh & Underground) | (Shimmer & Blindfold);
 Trifold Map;                        ;                                           Wall of Flesh | (Shimmer & Fast Clock);
 The Plan;                           ;                                           Tinkerer's Workshop & Trifold Map & Fast Clock;
-Tax Collector;                      Npc;                                        (Purification Powder & Wall of Flesh) | @getfixedboi;
-Spider Fangs;                       ;                                           Wall of Flesh;
+Tax Collector;                      Npc;                                        (Purification Powder & Wall of Flesh & Underworld) | @getfixedboi;
+Spider Fangs;                       ;                                           Wall of Flesh & Spider Nest;
 Spider Armor;                       Armor Minions(3);                           Spider Fangs;
-Cross Necklace;                     ;                                           Wall of Flesh;
-Altar;                              ;                                           Wall of Flesh & @hammer(80);
-Begone, Evil!;                      Achievement;                                Altar;
-Cobalt Ore;                         ;                                           (@fargo & Demolitionist & Moon Lord) | (((~@calamity & Altar) | (@calamity & Wall of Flesh)) & @pickaxe(100)) | Wall of Flesh | (Shimmer & (Mythril Ore | Cobalt Bar));
-Extra Shiny!;                       Achievement;                                Cobalt Ore | Mythril Ore | Adamantite Ore | Chlorophyte Ore;
-Cobalt Bar;                         ;                                           Cobalt Ore | (@calamity & Shimmer & Lunic Eye) | Wall of Flesh;
+Cross Necklace;                     ;                                           Wall of Flesh & Underground;
+Break Altar;                        ;                                           Wall of Flesh & Altar & @hammer(80);
+Begone, Evil!;                      Achievement;                                Break Altar;
+Cobalt Ore;                         ;                                           (@fargo & Demolitionist & Moon Lord) | (((~@calamity & Break Altar & Underground) | (@calamity & Wall of Flesh & Cavern)) & @pickaxe(100)) | (Wall of Flesh & @fishing) | (Shimmer & (Mythril Ore | Cobalt Bar));
+Extra Shiny!;                       Achievement;                                (Cobalt Ore & @pickaxe(100)) | (Mythril Ore & @pickaxe(110)) | (Adamantite Ore & @pickaxe(150)) | #Photosynthesis;  // The achievement triggers on mining it
+Cobalt Bar;                         ;                                           Cobalt Ore | (@calamity & Shimmer & Lunic Eye) | (Wall of Flesh & Regular Fishing);
 Cobalt Pickaxe;                     Pickaxe(110);                               Cobalt Bar;
 Blindfold;                          ;                                           Wall of Flesh | (Shimmer & Pocket Mirror);
 Reflective Shades;                  ;                                           Tinkerer's Workshop & Blindfold & Pocket Mirror;
 Vitamins;                           ;                                           Wall of Flesh | (Shimmer & Armor Polish) | (@calamity & Alchemy Table & Blood Orb);
 Armor Bracing;                      ;                                           Tinkerer's Workshop & Vitamins & Armor Polish;
-Nazar;                              ;                                           Wall of Flesh | (Shimmer & Megaphone);
+Nazar;                              ;                                           (Wall of Flesh & Underground) | (Shimmer & Megaphone);
 Countercurse Mantra;                ;                                           Tinkerer's Workshop & Nazar & Megaphone;
 Ankh Charm;                         ;                                           Tinkerer's Workshop & Reflective Shades & Armor Bracing & Medicated Bandage & Countercurse Mantra & The Plan;
 Ankh Shield;                        ;                                           Tinkerer's Workshop & Obsidian Shield & Ankh Charm;
 Ankhumulation Complete;             Achievement | Crafting;                     Ankh Shield;
-Soul of Night;                      ;                                           Wall of Flesh | (@calamity & Altar);
+Soul of Night;                      ;                                           (Wall of Flesh & Cavern) | (@calamity & Break Altar);
 Hallow;                             ;                                           Wall of Flesh;
 Pixie Dust;                         ;                                           Hallow | (Shimmer & (Meteor Staff | Holy Water));
 Holy Water;                         ;                                           (Pixie Dust & Hallowed Seeds) | (@calamity & Shimmer & Statis' Blessing);
 Unicorn Horn;                       ;                                           Hallow;
-Crystal Shard;                      ;                                           Hallow; // Requires either fishing logic or Cavern in terms of Depth Randomization, as they can be obtained from Divine Crates or growing naturally in Cavern or lower. (Technically you can get it on the surface with Remix seed, but that's OOL methinks.)
+Divine Crate;                       ;                                           (Hallow & Regular Fishing) | (@fargo & Wall of Flesh);
+Crystal Shard;                      ;                                           Hallow & (Divine Crate | Cavern); // Requires either fishing logic or Cavern in terms of Depth Randomization, as they can be obtained from Divine Crates or growing naturally in Cavern or lower. (Technically you can get it on the surface with Remix seed, but that's OOL methinks.)
 Axe of Purity;                      Calamity;                                   Feller of Evergreens & Purification Powder & Pixie Dust & Crystal Shard;
-Soul of Light;                      ;                                           Hallow | (@calamity & #Queen Slime) | (Shimmer & (Light Disc | Meteor Staff));
+Soul of Light;                      ;                                           (Hallow & Cavern) | (@calamity & #Queen Slime) | (Shimmer & (Light Disc | Meteor Staff)) | Divine Crate;
 Meteor Staff;                       ;                                           Hardmode Anvil & Meteorite Bar & Pixie Dust & Soul of Light;
 Blessed Apple;                      ;                                           Hallow;
-Rod of Discord;                     ;                                           Hallow;
-Gelatin World Tour;                 Achievement | Time | Rare;                  Dungeon & Wall of Flesh & Hallow & #King Slime;
+Rod of Discord;                     ;                                           Hallow & Cavern;
+Gelatin World Tour;                 Achievement | Time | Rare;                  Underworld & Dungeon & Wall of Flesh & Hallow & #King Slime;
 Soul of Flight;                     ;                                           Wall of Flesh | (@getfixedboi & #Duke Fishron);
 Head in the Clouds;                 Achievement;                                @rare | (Soul of Flight & ((Hardmode Anvil & (Soul of Light | Soul of Night | Pixie Dust | Wall of Flesh | Solar Eclipse | @mech_boss(1) | Plantera | Spectre Bar | #Golem)) | (Shroomite Bar & Autohammer) | #Mourning Wood | #Pumpking)) | (Steampunker & (Wall of Flesh | Golem)) | (Wall of Flesh & Plantera & Witch Doctor) | (Solar Eclipse & Plantera) | #Everscream | (#Old One's Army Tier 3 | (@fargo & #Betsy)) | #Empress of Light | #Duke Fishron | (Fragment & Luminite Bar & Ancient Manipulator);
 Bunny;                              Pet;                                        Zoologist & Wall of Flesh; // Extremely simplified
@@ -712,64 +848,74 @@ Lunic Eye;                          Calamity;                                   
 Titan Heart;                        Calamity;                                   Astral Infection;
 Essence of Sunlight;                Calamity;                                   Wall of Flesh | #Golem | (Shimmer & Core of Calamity);
 Essence of Eleum;                   Calamity;                                   Wall of Flesh | #Frost Legion | Cryogen | #Cryogen | (Shimmer & Core of Calamity);
-Essence of Havoc;                   Calamity;                                   Wall of Flesh | #Calamitas Clone | #Brimstone Elemental | (Shimmer & (Core of Calamity & Ruin Medallion));
+Essence of Havoc;                   Calamity;                                   (Wall of Flesh & Underworld) | #Calamitas Clone | #Brimstone Elemental | (Shimmer & (Core of Calamity & Ruin Medallion));
 Dreadnautilus;                      Calamity | Location | Item;                 Wall of Flesh & @health(1);
 Don't Dread on Me;                  Not Calamity | Achievement | Time;          Wall of Flesh & @health(1);
 Hardmode Giant Clam;                Calamity | Location | Item;                 #Giant Clam & Wall of Flesh;
-Truffle;                            Npc;                                        Wall of Flesh;
+Truffle;                            Npc;                                        Wall of Flesh & Mushroom Grass Seeds;
 It Can Talk?!;                      Achievement;                                Truffle;
-The First Shadowflame;              Calamity | Minions(1);                      Goblin Army | Wall of Flesh;
+The First Shadowflame;              Calamity | Minions(1);                      #Goblin Army & Wall of Flesh;
 Evasion Scarf;                      Calamity;                                   Counter Scarf & Soul of Light & Soul of Night & Silk;
 Greater Healing Potion;             ;                                           ((Bottle | Alchemy Table) & Bottled Water & Pixie Dust & Crystal Shard) | #Duke Fishron | #Empress of Light | #Golem | #Lunatic Cultist | #Plantera | #Queen Slime | #Skeletron Prime | #The Destroyer | #The Twins | (@calamity & (#Cryogen | #Aquatic Scourge | #Brimstone Elemental | #Calamitas Clone | #Leviathan and Anahita | #Astrum Aureus | #The Plaguebringer Goliath | #Ravager));
 Greater Mana Potion;                ;                                           Wall of Flesh | Wizard;
-Prismite;                           ;                                           Hallow | (Shimmer & Lifeforce Potion); // Needs testing on if Shimmer works with this method.
-Princess Fish;                      ;                                           Hallow | (Shimmer & Love Potion); // Needs testing on if Shimmer works with this method.
-Chaos Fish;                         ;                                           Hallow | (Shimmer & Teleportation Potion); // Needs testing on if Shimmer works with this method. Also needs Underground for Depth Randomization.
-Lifeforce Potion;                   ;                                           Bottled Water & ((Bottle & Prismite & Moonglow & Shiverthorn & Waterleaf) | (Blood Orb & Alchemy Table));
-Love Potion;                        ;                                           Bottled Water & ((Bottle & Princess Fish & Shiverthorn) | (Blood Orb & Alchemy Table));
+Prismite;                           ;                                           Regular Fishing & (Hallow | (Shimmer & Lifeforce Potion)); // Needs testing on if Shimmer works with this method.
+Princess Fish;                      ;                                           Regular Fishing & (Hallow | (Shimmer & Love Potion)); // Needs testing on if Shimmer works with this method.
+Chaos Fish;                         ;                                           Regular Fishing & (Hallow | (Shimmer & Teleportation Potion)); // Needs testing on if Shimmer works with this method. Also needs Underground for Depth Randomization.
+Lifeforce Potion;                   ;                                           Bottled Water & ((Bottle & Prismite & Moonglow & Shiverthorn & Waterleaf) | (@calamity & Blood Orb & Alchemy Table));
+Love Potion;                        ;                                           Bottled Water & ((Bottle & Princess Fish & Shiverthorn) | (@calamity & Blood Orb & Alchemy Table));
 Teleportation Potion;               ;                                           Bottled Water & (Bottle & Chaos Fish & Fireblossom); // Likely possible without Chaos Fish, but eh.
 Researchsanity - Badger's Hat;      Research | SphereOneResearch;               Badger's Hat & 1_Research_Oth;
-Researchsanity - Greater Healing Potion; Research;                              Greater Healing Potion & 30_Research;
+Researchsanity - Chromatic Cloak;   Research;                                   Chromatic Cloak & 1_Research_Acc;
+Researchsanity - Adhesive Bandage;  Research;                                   Adhesive Bandage & 1_Research_Acc;
+Researchsanity - Divine Crate;      Research;                                   Divine Crate & 5_Research;
+Researchsanity - Crystal Shard;     Research;                                   Crystal Shard & 25_Research;
 Researchsanity - Starblight Soot [Calamity]; Research | Calamity;               Starblight Soot & 100_Research_NTl;
 Researchsanity - Titan Heart [Calamity]; Research | Calamity;                   Titan Heart & 3_Research;
+Researchsanity - Greater Healing Potion; Research;                              Greater Healing Potion & 30_Research;
 Researchsanity - Prismite;          Research;                                   Prismite & 3_Research;
 Researchsanity - Princess Fish;     Research;                                   Princess Fish & 3_Research;
 Researchsanity - Lifeforce Potion;  Research;                                   Lifeforce Potion & 20_Research;
 Researchsanity - Love Potion;       Research;                                   Love Potion & 20_Research;
 Researchsanity - Teleportation Potion; Research;                                Teleportation Potion & 20_Research;
+Researchsanity - Deviating Energy [Fargo's Souls Mod]; Research | Fargo;        Deviating Energy & 30_Research;
+Researchsanity - The First Shadowflame [Calamity]; Research | Calamity;         The First Shadowflame & 1_Research_Acc;
 
 // Pirate Invasion
 Pirate Invasion;                    Location | Item;                            ((@fargo & Abominationn NPC & Pirate Invasion) | Wall of Flesh) & @health(1);
 Pirate;                             Npc;                                        Pirate Invasion;
 
 // Queen Slime
-Queen Slime;                        Location | Item;                            ((@fargo & Mutant NPC & Queen Slime) | Hallow) & @health(1);
+Gelatin Crystal;                    ;                                           Hallow & Cavern;
+Queen Slime;                        Location | Item;                            ((@fargo & Mutant NPC & Queen Slime) | Gelatin Crystal) & @health(1);
 Sparkle Slime Balloon;              ;                                           #Queen Slime;
 Diva Slime;                         Pet;                                        Sparkle Slime Balloon & Aether;
 The Great Slime Mitosis;            Achievement | Time | Rare;                  Nerdy Slime & Cool Slime & Elder Slime & Clumsy Slime & Diva Slime & Surly Slime & Mystic Slime & Squire Slime;
 
 // Aquatic Scourge
-Life Fruit;                         Health;                                     (@mech_boss(1) & Wall of Flesh) | (@calamity & (Living Shard | Wall of Flesh | (@getfixedboi & #Plantera)));
+Life Fruit;                         Health;                                     (@mech_boss(1) & Wall of Flesh & Underground) | (@calamity & (Living Shard | (Wall of Flesh & Underground) | (@getfixedboi & #Plantera)));
 Get a Life;                         Achievement;                                Life Fruit;
 Topped Off;                         Achievement;                                Life Fruit;
-Mythril Ore;                        ;                                           (@fargo & Demolitionist & Moon Lord) | (((~@calamity & Altar) | (@calamity & @mech_boss(1))) & @pickaxe(110)) | Wall of Flesh | (Shimmer & (Adamantite Ore | Mythril Bar));
-Mythril Bar;                        ;                                           Mythril Ore | Wall of Flesh | (@calamity & Shimmer & Electrician's Glove);
+Mythril Ore;                        ;                                           (@fargo & Demolitionist & Moon Lord) | (((~@calamity & Break Altar) | (@calamity & @mech_boss(1))) & @pickaxe(110) & Cavern) | (Wall of Flesh & (~@calamity | @mech_boss(1)) & Regular Fishing) | (Shimmer & (Adamantite Ore | Mythril Bar));
+Mythril Bar;                        ;                                           Mythril Ore | (Wall of Flesh & (~@calamity | @mech_boss(1)) & Regular Fishing) | (@calamity & Shimmer & Electrician's Glove);
 Hardmode Anvil;                     ;                                           Mythril Bar;
 Mythril Pickaxe;                    Pickaxe(150);                               Hardmode Anvil & Mythril Bar;
 Frost Core;                         ;                                           Wall of Flesh;
 Electrician's Glove;                Calamity;                                   (Hardmode Anvil & Wire & Mythril Bar) | (Shimmer & Nanotech);
-Adamantite Ore;                     ;                                           (@fargo & Demolitionist & Moon Lord) | (((~@calamity & Altar) | (@calamity & @mech_boss(2))) & @pickaxe(150)) | Wall of Flesh | (Shimmer & ((~@calamity & Chlorophyte Ore) | Adamantite Bar | (@calamity & Hallowed Ore)));
+Adamantite Ore;                     ;                                           (@fargo & Demolitionist & Moon Lord) | (((~@calamity & Break Altar) | (@calamity & @mech_boss(2))) & @pickaxe(150) & Cavern) | (Wall of Flesh & (~@calamity | @mech_boss(2)) & Regular Fishing) | (Shimmer & ((~@calamity & Chlorophyte Ore) | Adamantite Bar | (@calamity & Hallowed Ore))); // Needs testing as to whether hardmode fishing in Calamity still results in T2/T3 ores/bars.
 Hardmode Forge;                     ;                                           Hardmode Anvil & Adamantite Ore & Hellforge;
-Adamantite Bar;                     ;                                           (Hardmode Forge & Adamantite Ore) | Wall of Flesh;
+Adamantite Bar;                     ;                                           (Hardmode Forge & Adamantite Ore) | (Wall of Flesh & (~@calamity | @mech_boss(2)) & Regular Fishing);
 Adamantite Pickaxe;                 Pickaxe(180);                               Hardmode Anvil & Adamantite Bar;
 Forbidden Armor;                    Armor Minions(2);                           Hardmode Anvil & Adamantite Bar & Forbidden Fragment;
-Infernal Suevite;                   Calamity;                                   @pickaxe(150) | Brimstone Elemental;
+Infernal Suevite;                   Calamity;                                   (Underworld & @pickaxe(150)) | Brimstone Elemental;
 Unholy Core;                        Calamity;                                   Infernal Suevite & Hellstone;
 Ruin Medallion;                     Calamity;                                   (Hardmode Anvil & Coin of Deceit & Unholy Core & Essence of Havoc) | (Shimmer & Dark Matter Sheath);
 Aquatic Scourge;                    Calamity | Location | Item;                 @health(2);
 Cragmaw Mire;                       Calamity | Location | Item;                 ((@fargo & Abominationn NPC & Cragmaw Mire) | #Acid Rain Tier 2) & @health(2);
 Nuclear Fuel Rod;                   Calamity | Minions(1);                      #Cragmaw Mire | Star-Tainted Generator;
 Acid Rain Tier 2;                   Calamity | Location | Item;                 (((@fargo & Abominationn NPC & Acid Rain Tier 1) | #Acid Rain Tier 1) & (Aquatic Scourge | Acid Rain Tier 3)) & @health(2);
+Hostile Fire Turret;                Calamity;                                   Mysterious Circuitry & Dubious Plating & Havocplate & Essence of Havoc & Hardmode Anvil & Ecto Mist;
+Hostile Ice Turret;                 Calamity;                                   Mysterious Circuitry & Dubious Plating & Elumplate & Essence of Eleum & Hardmode Anvil & Ecto Mist;
+Hostile Laser Turret;               Calamity;                                   Mysterious Circuitry & Dubious Plating & Cinderplate & Essence of Sunlight & Hardmode Anvil & Ecto Mist;
 Mechanical Eye;                     ;                                           (@calamity | Hardmode Anvil) & Soul of Light;
 Mechanical Worm;                    ;                                           (@calamity | Hardmode Anvil) & Soul of Night;
 Mechanical Skull;                   ;                                           (@calamity | Hardmode Anvil) & Soul of Night & Soul of Light & Bone;
@@ -780,6 +926,9 @@ Brimstone Elemental;                Calamity | Location | Item;                 
 The Destroyer;                      Location | Item | Mech Boss;                ((@fargo & Mutant NPC & The Destroyer) | (~@getfixedboi & Mechanical Worm) | (@getfixedboi & Ocram's Razor)) & @health(1);
 Cryogen;                            Calamity | Location | Item;                 ((@fargo & Mutant NPC & Cryogen) | (Soul of Night & Soul of Light & Essence of Eleum)) & @health(2);
 Skeletron Prime;                    Location | Item | Mech Boss;                ((@fargo & Mutant NPC & Skeletron Prime) | (~@getfixedboi & Mechanical Skull) | (@getfixedboi & Ocram's Razor)) & @health(1);
+Researchsanity - Hostile Fire Turret [Calamity]; Research | Calamity;           Hostile Fire Turret & 1_Research_Oth;
+Researchsanity - Hostile Ice Turret [Calamity]; Research | Calamity;            Hostile Ice Turret & 1_Research_Oth;
+Researchsanity - Hostile Laser Turret [Calamity]; Research | Calamity;          Hostile Laser Turret & 1_Research_Oth;
 # mechanical_bosses
 
 // The Twins
@@ -796,8 +945,8 @@ Old One's Army Tier 2;              Location | Item;                            
 Soul of Might;                      ;                                           #The Destroyer | (Shimmer & (Avenger Emblem | Light Disc | (@calamity & (Mechanical Glove | Celestial Emblem))));
 
 // Cryogen
-Cryonic Ore;                        Calamity;                                   (Cryogen & (@pickaxe(180) | @mech_boss(2))) | (Shimmer & Cryonic Bar);
-Cryonic Bar;                        Calamity;                                   (Hardmode Forge & Cryonic Ore) | Fleshy Geode | Necromantic Geode | (Cryogen & @mech_boss(2)) | (Shimmer & Life Alloy);
+Cryonic Ore;                        Calamity;                                   (Underground & Cryogen & (@pickaxe(180) | @mech_boss(2))) | (Shimmer & Cryonic Bar);
+Cryonic Bar;                        Calamity;                                   (Hardmode Forge & Cryonic Ore) | Fleshy Geode | Necromantic Geode | (Cryogen & @mech_boss(2) & Regular Fishing) | (Shimmer & Life Alloy);
 Abyssal Warhammer;                  Calamity | Hammer(88);                      Hardmode Anvil & Cryonic Bar;
 Shardlight Pickaxe;                 Calamity | Pickaxe(180);                    Hardmode Anvil & Cryonic Bar;
 Daedalus Armor;                     Calamity | Armor Minions(2);                Hardmode Anvil & Cryonic Bar & Essence of Eleum;
@@ -809,7 +958,7 @@ Inferna Cutter;                     Calamity;                                   
 Flamethrower;                       ;                                           (Hardmode Anvil & Illegal Gun Parts & Soul of Fright) | (@getfixedboi & @calamity & #Skeletron);
 Buckets of Bolts;                   Achievement;                                #The Twins & #The Destroyer & #Skeletron Prime;
 Mecha Mayhem;                       Achievement | Not Getfixedboi;              #The Twins & #The Destroyer & #Skeletron Prime;
-Hallowed Ore;                       Calamity;                                   (@mech_boss(3) & @pickaxe(180)) | (Shimmer & (Chlorophyte Ore | Hallowed Bar));
+Hallowed Ore;                       Calamity;                                   (@mech_boss(3) & @pickaxe(180) & Cavern) | (Shimmer & (Chlorophyte Ore | Hallowed Bar));
 Hallowed Bar;                       ;                                           ((#The Twins | #The Destroyer | #Skeletron Prime) & (~@calamity | @mech_boss(3))) | (@calamity & Hardmode Forge & Hallowed Ore) | (Shimmer & Light Disc);
 Hallowed Armor;                     Armor Minions(3);                           Hardmode Anvil & Hallowed Bar;
 Excalibur;                          ;                                           Hardmode Anvil & Hallowed Bar;
@@ -821,8 +970,8 @@ Avenger Emblem;                     ;                                           
 Mechanical Glove;                   ;                                           (Power Glove & Tinkerer's Workshop & Avenger Emblem) | (Shimmer & Fire Gauntlet);
 Celestial Emblem;                   ;                                           (Celestial Magnet & Tinkerer's Workshop & Avenger Emblem) | (Shimmer & Sigil of Calamitas);
 Light Disc;                         ;                                           (Hallowed Bar & Soul of Light & Soul of Might) | (@getfixedboi & @calamity & #Evil Boss);
-Chlorophyte Ore;                    ;                                           (@fargo & Demolitionist & Moon Lord) | (Wall of Flesh & @pickaxe(200)) | (Shimmer & ((~@calamity & Luminite) | Chlorophyte Bar | (@calamity & Perennial Ore)));
-Photosynthesis;                     Achievement;                                Chlorophyte Ore;
+Chlorophyte Ore;                    ;                                           (@fargo & Demolitionist & Moon Lord) | (Wall of Flesh & @pickaxe(200) & Underground) | (Shimmer & ((~@calamity & Luminite) | Chlorophyte Bar | (@calamity & Perennial Ore)));
+Photosynthesis;                     Achievement;                                Chlorophyte Ore & @pickaxe(200); // see Extra Shiny
 Chlorophyte Bar;                    ;                                           (Hardmode Forge & Chlorophyte Ore) | (Shimmer & (Spectre Bar | Shroomite Bar));
 Chlorophyte Armor;                  ;                                           Hardmode Anvil & Chlorophyte Bar;
 True Excalibur;                     ;                                           Hardmode Anvil & Excalibur & Chlorophyte Bar;
@@ -831,9 +980,9 @@ Chlorophyte Warhammer;              Hammer(90);                                 
 Researchsanity - Avenger Emblem;    Research;                                   Avenger Emblem & 1_Research_Acc;
 
 // Calamitas Clone
-Lifelight;                          Fargo | Location | Item;                    ((Mutant NPC & Lifelight) | (Hardmode Anvil & Hallow)) & @health(3);
+Lifelight;                          Fargo | Location | Item;                    ((Mutant NPC & Lifelight) | (Hardmode Anvil & Crystal Shard & Soul of Light)) & Hallow & @health(3);
 Calamitas Clone;                    Calamity | Location | Item | Goal;          ((@fargo & Mutant NPC & Calamitas Clone) | (Hardmode Anvil & Hellstone Bar & Essence of Havoc)) & @health(3);
-Plantera;                           Location | Item | Goal;                     ((@fargo & Mutant NPC & Plantera) | (Wall of Flesh & (@mech_boss(3) | @calamity))) & @health(3);  // Vernal Pass
+Plantera;                           Location | Item | Goal;                     ((@fargo & Mutant NPC & Plantera) | (Wall of Flesh & ((@mech_boss(3) & Underground) | (@calamity & Undercavern)))) & @health(3);  // Vernal Pass
 # calamitas_clone
 # plantera
 Ashes of Calamity;                  Calamity;                                   #Calamitas Clone | (Shimmer & Sigil of Calamitas);
@@ -842,9 +991,9 @@ Ashes of Calamity;                  Calamity;                                   
 The Axe;                            Hammer(100);                                #Plantera;
 Seedler;                            ;                                           #Plantera;
 Living Shard;                       Calamity;                                   #Plantera;
+Aegis Fruit;                        ;                                           Aether & Life Fruit;
 Tiki Armor;                         Armor Minions(4);                           Witch Doctor & Wall of Flesh & Plantera;
 Hercules Beetle;                    ;                                           Witch Doctor & Wall of Flesh & Plantera;
-You and What Army?;                 Achievement;                                @minions(8);
 Cyborg;                             Npc;                                        Wall of Flesh & Plantera;
 To Infinity... and Beyond!;         Achievement;                                Wall of Flesh & Cyborg;
 Autohammer;                         ;                                           Truffle & Plantera;
@@ -860,7 +1009,7 @@ Deadshot Brooch;                    Calamity;                                   
 Spectre Bar;                        ;                                           Hardmode Forge & Chlorophyte Bar & Ectoplasm;
 Spectre Pickaxe;                    Pickaxe(200);                               Hardmode Anvil & Spectre Bar;
 Spectre Hamaxe;                     Hammer(90);                                 Hardmode Anvil & Spectre Bar;
-Robbing the Grave;                  Achievement;                                Dungeon & Wall of Flesh & Plantera;
+Robbing the Grave;                  Achievement;                                Dungeon & Undercavern & Wall of Flesh & Plantera;
 Evil Key;                           ;                                           Plantera | (@calamity & #Wall of Flesh);
 Frozen Key;                         ;                                           Plantera | (@calamity & #Cryogen);
 Jungle Key;                         ;                                           Plantera | (@calamity & #Plantera);
@@ -869,14 +1018,15 @@ Desert Key;                         ;                                           
 Big Booty;                          Achievement | Rare;                         Dungeon & Wall of Flesh & Plantera & (Evil Key | Frozen Key | Jungle Key | Hallowed Key | Desert Key);
 Rainbow Gun;                        ;                                           Dungeon & Wall of Flesh & Plantera & Hallowed Key;
 Rainbows and Unicorns;              Achievement | Rare;                         Blessed Apple & Rainbow Gun;
-Perennial Ore;                      Calamity;                                   Plantera | (Shimmer & Perennial Bar);
+Perennial Ore;                      Calamity;                                   (Plantera & Cavern) | (Shimmer & Perennial Bar);
 Perennial Bar;                      Calamity;                                   (Hardmode Forge & Perennial Ore) | Fleshy Geode | Necromantic Geode | (Shimmer & Life Alloy);
 Beastial Pickaxe;                   Calamity | Pickaxe(200);                    Hardmode Anvil & Perennial Bar;
 Super Mana Potion;                  ;                                           (Bottle & Greater Mana Potion & Fallen Star & Ectoplasm) | (@fargo & Wizard);
+Researchsanity - Aegis Fruit;       Research;                                   Aegis Fruit & 1_Research_Oth;
 
 // Solar Eclipse
-Temple Raider;                      Achievement;                                #Plantera;
-Lihzahrd Temple;                    ;                                           #Plantera | (Plantera & Actuator) | @pickaxe(210);
+Temple Raider;                      Achievement;                                #Plantera & Cavern;
+Lihzahrd Temple;                    ;                                           Cavern & (#Plantera | (Plantera & Actuator) | @pickaxe(210));
 Lihzahrd Furniture;                 ;                                           Lihzahrd Temple;
 Lihzahrd Furnace;                   ;                                           Lihzahrd Temple;
 Bohldohr;                           Calamity;                                   Lihzahrd Temple;
@@ -899,10 +1049,10 @@ Researchsanity - Lihzahrd Lamp;     Research;                                   
 Researchsanity - Lihzahrd Toilet;   Research;                                   Lihzahrd Basic Furniture & 1_Research_Oth;
 
 // Great Sand Shark
-Great Sand Shark;                   Calamity | Location | Item;                 ((@fargo & Abominationn NPC & Cragmaw Mire) | (#Plantera | (Hardmode Anvil & Forbidden Fragment & Core of Calamity))) & @health(3);
+Great Sand Shark;                   Calamity | Location | Item;                 ((@fargo & Abominationn NPC & Great Sand Shark) | (#Plantera | (Hardmode Anvil & Forbidden Fragment & Core of Calamity))) & @health(3); //currently, the item's description in-game tells you that Cragmaw Mire must be beaten first. this has been observed to be false in-game; the summon needs its own boss to have been beaten, just like every other sellable summon in fargos
 Grand Scale;                        Calamity;                                   #Great Sand Shark | (Shimmer & Sand Shark Tooth Necklace);
 Sand Shark Tooth Necklace;          Calamity;                                   (Tinkerer's Workshop & Shark Tooth Necklace & Avenger Emblem & Grand Scale) | (@getfixedboi & #Desert Scourge);
-Researchsanity - Sand Shark Tooth Necklace; Research | Calamity;                Sand Shark Tooth Necklace & 1_Research_Acc;
+Researchsanity - Sand Shark Tooth Necklace [Calamity]; Research | Calamity;     Sand Shark Tooth Necklace & 1_Research_Acc;
 
 // Leviathan and Anahita
 Leviathan and Anahita;              Calamity | Location | Item;                 @health(3);
@@ -913,11 +1063,36 @@ Fathom Swarmer Armor;               Calamity | Armor Minions(2);                
 
 // Astrum Aureus
 Astrum Aureus;                      Calamity | Location | Item;                 ((@fargo & Mutant NPC & Astrum Aureus) | (Hardmode Anvil & Starblight Soot & Astral Infection & Decryption Computer)) & @health(3);
-Starbuster Core;                    Calamity | Minions(1);                      Astrum Aureus & Astral Infection;
+Starbuster Core;                    Calamity | Minions(1);                      Astrum Aureus & Astral Infection; // Dropped by an Astral Infection enemy after Aureus is defeated.
+Aureus Cell;                        Calamity;                                   (@getfixedboi & #King Slime) | #Astrum Aureus; // Dropped by Astrum Aureus.
+Astral Injection;                   Calamity;                                   (Bottle | Alchemy Table) & Super Mana Potion & Aureus Cell & Starblight Soot; // May need logic readjustment in case the world does not have enough to research.
+Researchsanity - Aureus Cell [Calamity]; Research | Calamity;                   Aureus Cell & 20_Research;
+Researchsanity - Astral Injection [Calamity]; Research | Calamity;              Astral Injection & 30_Research;
+
+// Pumpkin Moon
+Pumpkin Moon;                       ;                                           ((@fargo & Abominationn NPC & Pumpking) | (Hardmode Anvil & Pumpkin & Ectoplasm & (@calamity | Hallowed Bar))) & @health(3);
+Spooky Armor;                       Armor Minions(4);                           (@fargo & Lumberjack & Pumpking) | Pumpkin Moon;
+Mourning Wood;                      Location | Item;                            ((@fargo & Abominationn NPC & Mourning Wood) | Pumpkin Moon) & @health(3);
+Necromantic Scroll;                 Minions(1);                                 #Mourning Wood;
+Papyrus Scarab;                     Minions(1);                                 (Tinkerer's Workshop & Hercules Beetle & Necromantic Scroll) | (@calamity & Statis' Blessing);
+Statis' Blessing;                   Calamity;                                   (Hardmode Anvil & Papyrus Scarab & Pygmy Necklace & Emblem & Holy Water & Essence of Sunlight) | Statis' Curse;
+Pumpking;                           Location | Item;                            ((@fargo & Abominationn NPC & Pumpking) | Pumpkin Moon) & @health(3);
+The Horseman's Blade;               ;                                           #Pumpking;
+Baleful Harvest;                    Achievement;                                Pumpkin Moon;
+Halloween;                          ;                                           Pumpkin Moon; // Revisit for Holiday Logic
+
+// Frost Moon
+Frost Moon;                         ;                                           ((@fargo & Abominationn NPC & Ice Queen) | (Hardmode Anvil & Ectoplasm & (@calamity | Soul of Fright))) & @health(3);
+Everscream;                         Location | Item;                            ((@fargo & Abominationn NPC & Everscream) | Frost Moon) & @health(3);
+Santa-NK1;                          Location | Item;                            ((@fargo & Abominationn NPC & Santa-NK1) | Frost Moon) & @health(3);
+Ice Queen;                          Location | Item;                            ((@fargo & Abominationn NPC & Ice Queen) | Frost Moon) & @health(3);
+Ice Scream;                         Achievement;                                Frost Moon;
+Christmas;                          ;                                           Frost Moon; // Revisit for Holiday Logic
 
 // Golem
 Golem;                              Location | Item | Goal;                     ((@fargo & Mutant NPC & Golem) | (Wall of Flesh & Lihzahrd Temple)) & @health(3);
 # golem
+You and What Army?;                 Achievement;                                @minions(8);
 Picksaw;                            Pickaxe(210);                               #Golem;
 Scoria Ore;                         Calamity;                                   (Abyss Layer 2 & (Golem | @pickaxe(210))) | (Shimmer & (Astral Ore | Luminite | Scoria Bar));
 Scoria Bar;                         Calamity;                                   (Hardmode Forge & Scoria Ore) | Fleshy Geode | Necromantic Geode | (Shimmer & (Life Alloy | Sigil of Calamitas | Fire Gauntlet));
@@ -927,7 +1102,7 @@ Fire Gauntlet;                      ;                                           
 Sigil of Calamitas;                 Calamity;                                   (Hardmode Anvil & Celestial Emblem & Scoria Bar & Ashes of Calamity) | (Shimmer & Ethereal Talisman);
 Life Alloy;                         Calamity;                                   (Hardmode Anvil & Cryonic Bar & Perennial Bar & Scoria Bar) | Necromantic Geode | (Shimmer & Star-Tainted Generator) | (@getfixedboi & #Yharon, Dragon of Rebirth);
 Miracle Fruit;                      Calamity | Quarter Fruit;                   Hardmode Anvil & Life Fruit & Life Alloy & Living Shard;
-Advanced Display;                   Calamity;                                   Hardmode Anvil & Mysterious Circuitry & Dubious Plating & Life Alloy & Long Ranged Sensor Array;
+Advanced Display;                   Calamity;                                   Cavern & Hardmode Anvil & Mysterious Circuitry & Dubious Plating & Life Alloy & Long Ranged Sensor Array;
 Star-Tainted Generator;             Calamity;                                   (Hardmode Anvil & Jelly-Charged Battery & Nuclear Fuel Rod & Starbuster Core & Life Alloy) | Nucleogenesis;
 Old One's Army Tier 3;              Location | Item;                            #Old One's Army Tier 1 & Wall of Flesh & Golem & @health(4);
 Betsy;                              Fargo | Location | Item;                    (Abominationn NPC & Betsy) | #Old One's Army Tier 3; // added this event only because either fargos souls or calamity acknowledges that Betsy is an actual boss, but only fargo uses it for logic.
@@ -943,28 +1118,11 @@ Alchemical Flask;                   Calamity;                                   
 The Plaguebringer Goliath;          Calamity | Location | Item;                 ((@fargo & Mutant NPC & The Plaguebringer Goliath) | (Hardmode Anvil & Plague Cell Canister & Long Ranged Sensor Array)) & @health(4);
 Infected Armor Plating;             Calamity;                                   #The Plaguebringer Goliath;
 Plaguebringer Armor;                Calamity | Armor Minions(3);                Hardmode Anvil & Bee Armor & Alchemical Flask & Plague Cell Canister & Infected Armor Plating;
+Hostile Plague Turret;              Calamity;                                   Mysterious Circuitry & Dubious Plating & Plagueplate & Infected Armor Plating & Hardmode Anvil & Ecto Mist;
+Researchsanity - Hostile Plague Turret [Calamity]; Research | Calamity;         Hostile Plague Turret & 1_Research_Oth;
 
 // Duke Fishron
-Duke Fishron;                       Location | Item;                            ((@fargo & Mutant NPC & Duke Fishron) | ((Bug Net | Sea King) & Wall of Flesh) | (@getfixedboi & @calamity & #Astrum Deus)) & @health(4);
-
-// Pumpkin Moon
-Pumpkin Moon;                       ;                                           ((@fargo & Abominationn NPC & Pumpking) | (Hardmode Anvil & Pumpkin & Ectoplasm & (@calamity | Hallowed Bar))) & @health(3);
-Spooky Armor;                       Armor Minions(4);                           (@fargo & Lumberjack & Pumpking) | Pumpkin Moon;
-Mourning Wood;                      Location | Item;                            (@fargo & Abominationn NPC & Mourning Wood) | Pumpkin Moon;
-Necromantic Scroll;                 Minions(1);                                 #Mourning Wood;
-Papyrus Scarab;                     Minions(1);                                 (Tinkerer's Workshop & Hercules Beetle & Necromantic Scroll) | (@calamity & Statis' Blessing);
-Statis' Blessing;                   Calamity;                                   (Hardmode Anvil & Papyrus Scarab & Pygmy Necklace & Emblem & Holy Water & Essence of Sunlight) | Statis' Curse;
-Pumpking;                           Location | Item;                            (@fargo & Abominationn NPC & Pumpking) | Pumpkin Moon;
-The Horseman's Blade;               ;                                           #Pumpking;
-Baleful Harvest;                    Achievement;                                Pumpkin Moon;
-
-// Frost Moon
-Frost Moon;                         ;                                           ((@fargo & Abominationn NPC & Ice Queen) | (Hardmode Anvil & Ectoplasm & (@calamity | Soul of Fright))) & @health(3);
-Everscream;                         Location | Item;                            (@fargo & Abominationn NPC & Everscream) | Frost Moon;
-Santa-NK1;                          Location | Item;                            (@fargo & Abominationn NPC & Santa-NK1) | Frost Moon;
-Ice Queen;                          Location | Item;                            (@fargo & Abominationn NPC & Ice Queen) | Frost Moon;
-Ice Scream;                         Achievement;                                Frost Moon;
-Christmas;                          ;                                           Frost Moon;
+Duke Fishron;                       Location | Item;                            ((@fargo & Mutant NPC & Duke Fishron) | (((Any Bug Net & Underground Mushroom Biome) | (@calamity & Sea King)) & Wall of Flesh) | (@getfixedboi & @calamity & #Astrum Deus)) & @health(4); // Come back later to test if you can get a real Truffle Worm via the first method.
 
 // Frost Legion
 Frost Legion;                       Location | Item;                            ((Wall of Flesh & ((@fargo & Abominationn NPC) | Christmas)) | (@calamity & Soul of Light & Soul of Night)) & @health(2);
@@ -979,7 +1137,8 @@ Empress of Light;                   Location | Item | Goal;                     
 # empress_of_light
 
 // Lunatic Cultist
-Lunatic Cultist;                    Location | Item | Goal;                     ((@fargo & Mutant NPC & Lunatic Cultist) | ((@calamity | (Dungeon & Golem)) & Wall of Flesh) | (@calamity & Calamitas Clone)) & @health(4);
+Eidolist;                           Calamity;                                   Abyss Layer 2 & (Wall of Flesh | Calamitas Clone);
+Lunatic Cultist;                    Location | Item | Goal;                     ((@fargo & Mutant NPC & Lunatic Cultist) | (Dungeon & Golem & Wall of Flesh) | Eidolist) & @health(4);
 Astrum Deus;                        Calamity | Location | Item | Goal;          ((@fargo & Mutant NPC & Astrum Deus) | Titan Heart) & @health(4);
 # lunatic_cultist
 # astrum_deus
@@ -1021,11 +1180,12 @@ Meowmere;                           ;                                           
 Star Wrath;                         ;                                           #Moon Lord;
 Exodium Cluster;                    Calamity;                                   (Moon Lord & (Wall of Flesh | @pickaxe(225))) | (Shimmer & Uelibloom Ore);
 Normality Relocator;                Calamity;                                   Hardmode Anvil & Rod of Discord & Exodium Cluster & Fragment;
-Unholy Essence;                     Calamity;                                   Moon Lord | #Providence, the Profaned Goddess | (@getfixedboi & Plantera);
+Unholy Essence;                     Calamity;                                   (Moon Lord & (Underworld | Hallow)) | #Providence, the Profaned Goddess | (@getfixedboi & Plantera);
 Necroplasm;                         Calamity;                                   (Moon Lord & (Dungeon | Wall of Flesh)) | #Polterghast | (Shimmer & #The Devourer of Gods);
 Fragments of Another World;         Calamity | Minions(1);                      Hardmode Anvil & Exodium Cluster & Navyplate & Necroplasm;
 Abyssal Diving Gear;                Calamity;                                   Hardmode Anvil & Arctic Diving Gear & Skeletron & Depth Cells & Lumenyl;
 Mollusk Husk;                       Calamity;                                   Wall of Flesh;
+Supreme Bait Tackle Box Fishing Station; Calamity;                              Lavaproof Tackle Bag & (Obsidian Crate | (Regular Fishing & Angler)) & Mollusk Husk;
 Abyssal Diving Suit;                Calamity;                                   Hardmode Anvil & Abyssal Diving Gear & Skeletron & Luminite Bar & Mollusk Husk;
 Abyss Layer 4;                      Calamity;                                   Abyss Layer 2 & Abyssal Diving Suit; 
 Researchsanity - Luminite;          Research;                                   Luminite & 100_Research_Til;
@@ -1047,14 +1207,14 @@ Divine Geode;                       Calamity;                                   
 Tainted Cloudberry;                 Calamity | Quarter Fruit;                   Hardmode Anvil & Life Fruit & Uelibloom Bar & Divine Geode;
 Profaned Soul Artifact;             Calamity | Minions(1);                      Hardmode Anvil & Exodium Cluster & Havocplate & Divine Geode;
 Mark of Providence;                 Calamity;                                   (@fargo & Mutant NPC & (Storm Weaver | Ceaseless Void | Signus, Envoy of the Devourer)) | #Providence, the Profaned Goddess | (Hardmode Anvil & Luminite Bar & Unholy Essence & Fragment);
-Uelibloom Ore;                      Calamity;                                   Providence, the Profaned Goddess | (Shimmer & (Auric Ore | Uelibloom Bar));
-Uelibloom Bar;                      Calamity;                                   (Hardmode Forge & Uelibloom Ore) | Providence, the Profaned Goddess;
+Uelibloom Ore;                      Calamity;                                   (Cavern & Providence, the Profaned Goddess) | (Shimmer & (Auric Ore | Uelibloom Bar));
+Uelibloom Bar;                      Calamity;                                   (Hardmode Forge & Uelibloom Ore);
 Grax;                               Calamity | Hammer(110);                     Hardmode Anvil & Inferna Cutter & Luminite Hamaxe & Uelibloom Bar;
 Blossom Pickaxe;                    Calamity | Pickaxe(250);                    Hardmode Anvil & Uelibloom Bar;
-Voltage Regulation System;          Calamity;                                   Hardmode Anvil & Mysterious Circuitry & Dubious Plating & Uelibloom Bar & Luminite Bar & Advanced Display;
+Voltage Regulation System;          Calamity;                                   Underworld & Hardmode Anvil & Cavern & Mysterious Circuitry & Dubious Plating & Uelibloom Bar & Luminite Bar & Advanced Display;
 Tarragon Armor;                     Calamity | Armor Minions(3);                Hardmode Anvil & Uelibloom Bar & Divine Geode;
 Necromantic Geode;                  Calamity;                                   #Ravager & Providence, the Profaned Goddess;
-Bloodstone;                         Calamity;                                   Providence, the Profaned Goddess | Necromantic Geode;
+Bloodstone;                         Calamity;                                   (Underworld & Providence, the Profaned Goddess) | Necromantic Geode;
 Supreme Healing Potion;             Calamity;                                   ((Bottle | Alchemy Table) & Super Healing Potion & Bloodstone) | #Providence, the Profaned Goddess | #Ceaseless Void | #Storm Weaver | #Signus, Envoy of the Devourer | #Polterghast | #The Old Duke;
 Researchsanity - Uelibloom Ore [Calamity]; Research | Calamity;                 Uelibloom Ore & 100_Research_Til;
 Researchsanity - Uelibloom Bar [Calamity]; Research | Calamity;                 Uelibloom Bar & 25_Research;
@@ -1062,12 +1222,12 @@ Researchsanity - Uelibloom Bar [Calamity]; Research | Calamity;                 
 // Champions
 Sigil of Champions;                 Fargo;                                      (Mutant NPC & Eridanus, Champion of Cosmos) | (Ancient Manipulator & Hellstone Bar & Frost Core & Soul of Light & Soul of Night & Forbidden Fragment & Luminite Bar & (~@calamity | Divine Geode));
 Champion of Timber;                 Fargo | Location | Item;                    Sigil of Champions & @health(4);
-Champion of Terra;                  Fargo | Location | Item;                    Sigil of Champions & @health(4);
-Champion of Earth;                  Fargo | Location | Item;                    Sigil of Champions & @health(4);
-Champion of Nature;                 Fargo | Location | Item;                    Sigil of Champions & @health(4);
+Champion of Terra;                  Fargo | Location | Item;                    Sigil of Champions & Underground & @health(4);
+Champion of Earth;                  Fargo | Location | Item;                    Sigil of Champions & Underworld & @health(4);
+Champion of Nature;                 Fargo | Location | Item;                    Sigil of Champions & Underground & @health(4);
 Champion of Life;                   Fargo | Location | Item;                    Sigil of Champions & Hallow & @health(4);
 Champion of Death;                  Fargo | Location | Item;                    Sigil of Champions & @health(4);
-Champion of Spirit;                 Fargo | Location | Item;                    Sigil of Champions & @health(4);
+Champion of Spirit;                 Fargo | Location | Item;                    Sigil of Champions & Underground & @health(4);
 Champion of Will;                   Fargo | Location | Item;                    Sigil of Champions & @health(4);
 
 // Sentinels of the Devourer
@@ -1075,11 +1235,11 @@ Storm Weaver;                       Calamity | Location | Item;                 
 Armored Shell;                      Calamity;                                   #Storm Weaver;
 Ceaseless Void;                     Calamity | Location | Item;                 Dungeon & Mark of Providence & @health(5);
 Dark Plasma;                        Calamity;                                   #Ceaseless Void;
-Signus, Envoy of the Devourer;      Calamity | Location | Item;                 Mark of Providence & @health(5);
+Signus, Envoy of the Devourer;      Calamity | Location | Item;                 Underworld & Mark of Providence & @health(5);
 Twisting Nether;                    Calamity;                                   #Signus, Envoy of the Devourer | (Shimmer & Occult Skull Crown);
 
 // Polterghast
-Polterghast;                        Calamity | Location | Item;                 ((@fargo & Mutant NPC & Polterghast) | (Dungeon & ((Hardmode Anvil & Necroplasm) | Moon Lord))) & @health(5);
+Polterghast;                        Calamity | Location | Item;                 ((@fargo & Mutant NPC & Polterghast) | (Dungeon & ((Hardmode Anvil & Necroplasm) | Moon Lord))) & Cavern & @health(5);
 Ruinous Soul;                       Calamity;                                   #Polterghast;
 Bloodflare Armor;                   Calamity | Armor Minions(3);                Hardmode Anvil & Bloodstone & Blood Moon & Ruinous Soul;
 Reaper Tooth;                       Calamity;                                   Abyss Layer 4 & Polterghast;
@@ -1089,7 +1249,7 @@ Omega Blue Armor;                   Calamity | Armor Minions(2);                
 Mauler;                             Calamity | Location | Item;                 ((@fargo & Abominationn NPC & Cragmaw Mire) | Acid Rain Tier 3) & @health(5);
 Nuclear Terror;                     Calamity | Location | Item;                 ((@fargo & Abominationn NPC & Cragmaw Mire) | Acid Rain Tier 3) & @health(5);
 Acid Rain Tier 3;                   Calamity;                                   ((@fargo & Abominationn NPC & Acid Rain Tier 1) | #Acid Rain Tier 1) & Polterghast & @health(5);
-The Old Duke;                       Calamity | Location | Item;                 (Acid Rain Tier 3 | (Bug Net & Moon Lord) | (((@fargo & Mutant NPC) | Sea King) & The Old Duke) | (@getfixedboi & #The Destroyer)) & @health(5);
+The Old Duke;                       Calamity | Location | Item;                 (Acid Rain Tier 3 | (Any Bug Net & Moon Lord) | (((@fargo & Mutant NPC) | Sea King) & The Old Duke) | (@getfixedboi & #The Destroyer)) & @health(5);
 
 // The Devourer of Gods
 The Devourer of Gods;               Calamity | Location | Item | Goal;          ((@fargo & Mutant NPC & The Devourer of Gods) | (Hardmode Anvil & ((Armored Shell & Twisting Nether & Dark Plasma) | (Luminite Bar & Fragment & Meld Blob & Necroplasm)))) & @health(5);
@@ -1114,6 +1274,7 @@ Omega Healing Potion;               Calamity;                                   
 Eridanus, Champion of Cosmos;       Fargo | Location | Item | Goal;             Sigil of Champions & @health(5);
 # eridanus_champion_of_cosmos
 Eridanium;                          Fargo;                                      #Eridanus, Champion of Cosmos;
+Researchsanity - Eridanium [Fargo's Souls Mod]; Research | Fargo;               Eridanium & 30_Research;
 
 // Yharon, Dragon of Rebirth
 Yharon, Dragon of Rebirth;          Calamity | Location | Item | Goal;          ((@fargo & Mutant NPC & Yharon, Dragon of Rebirth) | (Hardmode Anvil & Effulgent Feather & Life Alloy)) & @health(5);
@@ -1121,12 +1282,18 @@ Yharon, Dragon of Rebirth;          Calamity | Location | Item | Goal;          
 Yharon Soul Fragment;               Calamity;                                   #Yharon, Dragon of Rebirth | (Shimmer & (The Wand | Auric Bar));
 Sacred Strawberry;                  Calamity | Quarter Fruit;                   Cosmic Anvil & Life Fruit & Yharon Soul Fragment & Ascendant Spirit Essence;
 The Wand;                           Calamity;                                   (Cosmic Anvil & Wand of Sparking & Yharon Soul Fragment) | (@getfixedboi & #The Devourer of Gods);
-Auric Ore;                          Calamity;                                   (Yharon, Dragon of Rebirth & @pickaxe(250)) | (Shimmer & (Auric Bar | Yharon Soul Fragment));
+Auric Ore;                          Calamity;                                   (Yharon, Dragon of Rebirth & Cavern & @pickaxe(250)) | (Shimmer & (Auric Bar | Yharon Soul Fragment));
 Auric Bar;                          Calamity;                                   (Hardmode Forge & Auric Ore & Yharon Soul Fragment) | (Shimmer & Shadowspec Bar);
 Auric Tesla Armor;                  Calamity | Armor Minions(6);                Cosmic Anvil & Silva Armor & Bloodflare Armor & Tarragon Armor & Auric Bar;
+Activated Auric Panel;              Calamity;                                   Cosmic Anvil & Auric Ore;
+Auric Repulser Panel;               Calamity;                                   Activated Auric Panel & Ascendant Spirit Essence;
 Zenith;                             ;                                           Terra Blade & Meowmere & Star Wrath & Influx Waver & The Horseman's Blade & Seedler & Starfury & Bee Keeper & Enchanted Sword & Copper Shortsword & ((~@calamity & Hardmode Anvil) | (@calamity & Cosmic Anvil & Auric Bar));
 Infinity +1 Sword;                  Achievement | Crafting | Item(Has Zenith) | Goal(zenith); Zenith;
 # zenith
+Researchsanity - Auric Ore [Calamity]; Research | Calamity;                     Auric Ore & 100_Research_Til;
+Researchsanity - Auric Bar [Calamity]; Research | Calamity;                     Auric Bar & 25_Research;
+Researchsanity - Activated Auric Panel [Calamity]; Research | Calamity;         Activated Auric Panel & 100_Research_Til;
+Researchsanity - Auric Repulser Panel [Calamity]; Research | Calamity;          Auric Repulser Panel & 100_Research_Til;
 
 // Abominationn
 Golden Dipping Vat;                 Fargo;                                      Pirate & Wall of Flesh;
@@ -1142,9 +1309,10 @@ Crucible of the Cosmos;             Fargo;                                      
 Abominationn;                       Fargo | Location | Item | Goal;             ((Mutant NPC & Abominationn) | (Crucible of the Cosmos & #Goblin Army & #Pirate Invasion & #Pumpkin Moon & #Frost Moon & #Frost Legion & Tavernkeep & Luminite Bar & (~@calamity | Auric Bar))) & @health(6);
 # abominationn
 Abominable Energy;                  Fargo;                                      #Abominationn;
+Researchsanity - Abominable Energy [Fargo's Souls Mod]; Research | Fargo;       Abominable Energy & 30_Research;
 
 // Exo Mechs
-Auric Quantum Cooling Cell;         Calamity;                                   Cosmic Anvil & Auric Bar & Mysterious Circuitry & Dubious Plating & Endothermic Energy & Essence of Eleum & Voltage Regulation System;
+Auric Quantum Cooling Cell;         Calamity;                                   Cavern & Cosmic Anvil & Auric Bar & Mysterious Circuitry & Dubious Plating & Endothermic Energy & Essence of Eleum & Voltage Regulation System;
 Exo Mechs;                          Calamity | Location | Item | Final Boss;    ((@fargo & ((Mutant NPC & Exo Mechs) | Auric Quantum Cooling Cell)) | (Codebreaker Base & Decryption Computer & Auric Quantum Cooling Cell)) & @health(6);
 // XB-Infinity Hekate;                 Getfixedboi | Calamity;                     Codebreaker Base & Decryption Computer & Auric Quantum Cooling Cell & Bloody Vein; // Currently, this boss doesn't affect logic at all
 Supreme Witch, Calamitas;           Calamity | Location | Item | Final Boss;    ((@fargo & ((Mutant NPC & Supreme Witch, Calamitas) | (Ashes of Calamity & Auric Bar))) | (Hardmode Anvil & Brimstone Slag & Auric Bar & Core of Calamity & Ashes of Calamity)) & @health(6);
@@ -1168,21 +1336,21 @@ Primordial Wyrm;                    Calamity | Location | Item | Goal;          
 Mutant;                             Fargo | Location | Item | Goal;             ((Mutant NPC & Mutant) | (Crucible of the Cosmos & Abominable Energy)) & @health(6);
 # mutant
 Eternal Energy;                     Fargo;                                      #Mutant;
+Researchsanity - Eternal Energy [Fargo's Souls Mod]; Research | Fargo;          Eternal Energy & 30_Research;
 
 // Boss Rush
-Boss Rush;                          Calamity | Location | Item | Goal;          (Diving Gear | Neptune's Shell | (Aquatic Heart & Skeletron)) & @health(6); // Might be obtainable earlier with Midas' Blessing
+Boss Rush;                          Calamity | Location | Item | Goal;          Cavern & (Diving Gear | Neptune's Shell | (Aquatic Heart & Skeletron)) & @health(6); // Might be obtainable earlier with Amidas' Blessing
 # boss_rush
 Rock;                               Calamity;                                   #Boss Rush;
 
 // Brand of the Brimstone Witch
-Charm of Myths;                     ;                                           Tinkerer's Workshop & Wall of Flesh;
+Charm of Myths;                     ;                                           Underground & Tinkerer's Workshop & Wall of Flesh;
 Chalice of the Blood God;           Calamity;                                   Cosmic Anvil & #Ravager & Charm of Myths & Bloodstone & Blood Orb & Ascendant Spirit Essence;
 The Sponge;                         Calamity;                                   Cosmic Anvil & Cosmilite Bar & Ascendant Spirit Essence;
 Honey Dew;                          Calamity;                                   Bee Wax & Jungle Spores;
 Living Dew;                         Calamity;                                   Hardmode Anvil & Honey Dew & Living Shard & Essence of Sunlight;
 Radiant Ooze;                       Calamity;                                   Blighted Gel & Purified Gel;
 Ambrosial Ampoule;                  Calamity;                                   Ancient Manipulator & Living Dew & Radiant Ooze & Life Alloy & Fragment;
-Aureus Cell;                        Calamity;                                   (@getfixedboi & #King Slime) | Astrum Aureus;
 Infected Jewel;                     Calamity;                                   Hardmode Anvil & #King Slime & Aureus Cell & Starblight Soot;
 Radiance;                           Calamity;                                   Cosmic Anvil & Ambrosial Ampoule & Infected Jewel & Auric Bar & Ascendant Spirit Essence;
 Heart of the Elements;              Calamity;                                   Ancient Manipulator & Wall of Flesh & #Leviathan and Anahita & #Brimstone Elemental & Stardust Fragment;
@@ -1196,7 +1364,7 @@ Brand of the Brimstone Witch;       Calamity | Fargo;                           
 Lump of Flesh;                      Fargo;                                      Hardmode Anvil & #Wall of Flesh & #Dreadnautilus & #Deerclops & Spectre Bar & Deviating Energy;
 Pure Heart;                         Fargo | Not Getfixedboi;                    Hardmode Anvil & #Evil Boss & #Queen Slime & Purification Powder & Steampunker & Chlorophyte Bar & Deviating Energy; // can't obtain green solution in getfixedboi
 Dubious Circuitry;                  Fargo;                                      Hardmode Anvil & #The Twins & #The Destroyer & #Skeletron Prime & Hallowed Bar & Soul of Fright & Soul of Might & Soul of Sight & Deviating Energy;
-Bionomic Cluster;                   Fargo;                                      Hardmode Anvil & Hallow & Wall of Flesh & Blood Moon & #Pirate Invasion & #Frost Legion & #Goblin Army & Deviating Energy & Mythril Bar;
+Bionomic Cluster;                   Fargo;                                      Cavern & Hardmode Anvil & Hallow & Wall of Flesh & Blood Moon & #Pirate Invasion & #Frost Legion & #Goblin Army & Deviating Energy & Mythril Bar;
 Supreme Deathbringer Fairy;         Fargo;                                      #King Slime & #Eye of Cthulhu & #Queen Bee & #Skeletron & Hellstone Bar & Deviating Energy;
 Sinister Icon;                      Fargo;                                      #Skeletron & @health(5); // dungeon guardian fight
 Heart of the Master;                Fargo;                                      Crucible of the Cosmos & #Pumpking & #Ice Queen & #Martian Madness & #Betsy & #Duke Fishron & #Empress of Light & #Moon Lord & Luminite Bar & Deviating Energy;
@@ -1223,7 +1391,7 @@ Molten Skull Rose;                  ;                                           
 Obsidian Enchantment;               Fargo;                                      #Champion of Terra | (Obsidian Armor & Molten Skull Rose);
 Force of Terra;                     Fargo;                                      Crucible of the Cosmos & Copper Enchantment & Tin Enchantment & Iron Enchantment & Lead Enchantment & Silver Enchantment & Tungsten Enchantment & Obsidian Enchantment & (~@calamity | Divine Geode);
 
-Ancient Cobalt Enchantment;         Fargo;                                      Demolitionist;
+Ancient Cobalt Enchantment;         Fargo;                                      Demolitionist & Underground;
 Cobalt Enchantment;                 Fargo;                                      #Champion of Earth | (Crystal Ball & Cobalt Bar & Ancient Cobalt Enchantment & Tavernkeep);
 Palladium Enchantment;              Fargo;                                      #Champion of Earth | (Crystal Ball & Cobalt Bar & Wall of Flesh & Painter);
 Onyx Blaster;                       ;                                           Hardmode Anvil & Wall of Flesh & Arms Dealer & Soul of Night;
@@ -1233,7 +1401,7 @@ Adamantite Enchantment;             Fargo;                                      
 Titanium Enchantment;               Fargo;                                      #Champion of Earth | (Crystal Ball & Hardmode Anvil & Adamantite Bar & Wizard & Wall of Flesh & Hallow & Soul of Light);
 Force of Earth;                     Fargo;                                      Crucible of the Cosmos & Cobalt Enchantment & Palladium Enchantment & Mythril Enchantment & Orichalcum Enchantment & Adamantite Enchantment & Titanium Enchantment & (~@calamity | Divine Geode);
 
-Crimson Enchantment;                Fargo;                                      #Champion of Nature | Evil Boss Part;
+Crimson Enchantment;                Fargo;                                      #Champion of Nature | (Evil Boss Part & Underground);
 Molten Enchantment;                 Fargo;                                      #Champion of Nature | (Hellstone Bar & Painter);
 Rain Enchantment;                   Fargo;                                      #Champion of Nature | Traveling Merchant | Wall of Flesh;
 Frost Enchantment;                  Fargo;                                      #Champion of Nature | (Crystal Ball & Wall of Flesh & Hardmode Anvil & Adamantite Bar & Frost Core);
@@ -1250,7 +1418,7 @@ Beetle Enchantment;                 Fargo;                                      
 Force of Life;                      Fargo;                                      Crucible of the Cosmos & Pumpkin Enchantment & Bee Enchantment & Spider Enchantment & Turtle Enchantment & Beetle Enchantment & (~@calamity | Divine Geode);
 
 Ninja Enchantment;                  Fargo;                                      #Champion of Death | (#King Slime & Traveling Merchant & Merchant & Blood Moon);
-Shadow Enchantment;                 Fargo;                                      Evil Boss Part;
+Shadow Enchantment;                 Fargo;                                      Evil Boss Part & Underground;
 Ancient Shadow Enchantment;         Fargo;                                      #Champion of Death | (Crystal Ball & Goblin Army & Wall of Flesh);
 Crystal Assassin Enchantment;       Fargo;                                      #Champion of Death | (Crystal Ball & #Queen Slime & Wall of Flesh & Hallow & Party Girl);
 Spooky Enchantment;                 Fargo;                                      #Champion of Death | (Crystal Ball & Spooky Armor & Wall of Flesh & Plantera & Solar Eclipse & #Pumpking);
@@ -1268,8 +1436,8 @@ Tiki Enchantment;                   Fargo;                                      
 Spectre Enchantment;                Fargo;                                      #Champion of Spirit | (Crystal Ball & Hardmode Anvil & Spectre Bar & Wall of Flesh & Plantera & Dungeon);
 Force of Spirit;                    Fargo;                                      Crucible of the Cosmos & Forbidden Enchantment & Hallowed Enchantment & Ancient Hallowed Enchantment & Tiki Enchantment & Spectre Enchantment & (~@calamity | Divine Geode);
 
-Gold Enchantment;                   Fargo;                                      #Champion of Will | Bug Net;
-Platinum Enchantment;               Fargo;                                      #Champion of Will | Bug Net;
+Gold Enchantment;                   Fargo;                                      #Champion of Will | Any Bug Net;
+Platinum Enchantment;               Fargo;                                      #Champion of Will | Any Bug Net;
 Gladiator Enchantment;              Fargo;
 Huntress Enchantment;               Fargo;                                      Crystal Ball & Tavernkeep & Wall of Flesh & @mech_boss(1) & #Goblin Army & #Old One's Army Tier 2;
 Red Riding Enchantment;             Fargo;                                      #Champion of Will | (Crystal Ball & Tavernkeep & Wall of Flesh & Golem & Huntress Enchantment & #Betsy);
@@ -1293,7 +1461,6 @@ Obsidian Horseshoe;                 ;                                           
 Bee Cloak;                          ;                                           Tinkerer's Workshop & #Queen Bee & Wall of Flesh;
 Shiny Stone;                        ;                                           #Golem;
 Hero Shield;                        ;                                           Tinkerer's Workshop & Paladin's Shield & Wall of Flesh;
-Chromatic Cloak;                    ;                                           Aether; // shimmer is required for this so if you have shimmer skips off then this will most likely fail if I make the logic set to shimmer.
 Bloody Worm Scarf;                  Calamity;                                   #The Perforators & #Evil Boss & Soul of Night;
 Amalgamated Brain;                  Calamity;                                   #The Hive Mind & #Evil Boss & Soul of Night;
 The Amalgam;                        Calamity;                                   Cosmic Anvil & Amalgamated Brain & Ascendant Spirit Essence & Ashes of Calamity & Essence of Eleum & Plague Cell Canister & Depth Cells & Armored Shell;
@@ -1310,7 +1477,7 @@ Mechanical Cart;                    ;                                           
 Shield of Cthulhu;                  ;                                           #Eye of Cthulhu;
 Amber Horseshoe Balloon;            ;                                           Tinkerer's Workshop & #Queen Bee;
 Sweetheart Necklace;                ;                                           Tinkerer's Workshop & #Queen Bee;
-Ancient Horn;                       ;                                           Wall of Flesh;
+Ancient Horn;                       ;                                           Wall of Flesh & Underground;
 Reindeer Bells;                     ;                                           #Ice Queen;
 Brain Scrambler;                    ;                                           Wall of Flesh & Golem & #Martian Madness;
 Green Horseshoe Balloon;            ;                                           Tinkerer's Workshop;
@@ -1342,12 +1509,11 @@ Fishron Wings;                      ;                                           
 Betsy Wings;                        ;                                           #Betsy;
 Festive Wings;                      ;                                           #Everscream;
 Tattered Fairy Wings;               ;                                           Hardmode Anvil & Soul of Flight & #Pumpking;
-Flame Wings;                        ;                                           Hardmode Anvil & Soul of Flight & Wall of Flesh & @mech_boss(1);
+Flame Wings;                        ;                                           Hardmode Anvil & Underworld & Soul of Flight & Wall of Flesh & @mech_boss(1);
 Gravity Globe;                      ;                                           #Moon Lord;
 Celestial Starboard;                ;                                           #Moon Lord;
 Tarragon Wings;                     Calamity;                                   Hardmode Anvil & Soul of Flight & Uelibloom Bar;
 Hadarian Wings;                     Calamity;                                   Wall of Flesh & Astral Infection;
-Skyline Wings;                      Calamity;                                   Aerialite Bar;
 Soaring Insignia;                   ;                                           #Empress of Light;
 Ascendant Insignia;                 Calamity;                                   Hardmode Anvil & Soaring Insignia & Effulgent Feather & Divine Geode & Soul of Flight;
 Silva Wings;                        Calamity;                                   Cosmic Anvil & Soul of Flight & Planty Mush & Effulgent Feather & Ascendant Spirit Essence;     
@@ -1359,15 +1525,13 @@ Spore Sac;                          ;                                           
 Volatile Gelatin;                   ;                                           #Queen Slime;
 Pink Horseshoe Balloon;             ;                                           Tinkerer's Workshop;
 Fuzzy Carrot;                       ;                                           Angler | (@fargo & #Duke Fishron);
-Obsidian Swordfish;                 ;                                           Wall of Flesh;
+Obsidian Swordfish;                 ;                                           Wall of Flesh & Cavern;
 Bladetongue;                        ;                                           Wall of Flesh;
-The Devour of Cods;                 Calamity;                                   Cosmic Anvil & Cosmilite Bar;
+The Devourer of Cods;               Calamity;                                   Cosmic Anvil & Cosmilite Bar;
 Sparkling Empress;                  Calamity;                                   Desert Scourge;
 Polaris Parrotfish;                 Calamity;                                   Astral Infection;
-Supreme Bait Tackle Box Fishing Station; Calamity;                              Sea Prism & Sea Remains;
-Trawler Soul;                       Fargo;                                      Crucible of the Cosmos & Angler Enchantment & Golden Fishing Rod & Sitting Duck's Fishing Pole & Spore Sac & Volatile Gelatin & Pink Horseshoe Balloon & Fuzzy Carrot & Obsidian Swordfish & Bladetongue & Arctic Diving Gear & (~@calamity | (The Devour of Cods & Sparkling Empress & Polaris Parrotfish & Supreme Bait Tackle Box Fishing Station & Abyssal Diving Suit & Abominable Energy));
+Trawler Soul;                       Fargo;                                      Crucible of the Cosmos & Angler Enchantment & Golden Fishing Rod & Sitting Duck's Fishing Pole & Spore Sac & Volatile Gelatin & Pink Horseshoe Balloon & Fuzzy Carrot & Obsidian Swordfish & Bladetongue & Arctic Diving Gear & (~@calamity | (The Devourer of Cods & Sparkling Empress & Polaris Parrotfish & Supreme Bait Tackle Box Fishing Station & Abyssal Diving Suit & Abominable Energy));
 
-Ultrabright Helmet;                 ;                                           Tinkerer's Workshop & Merchant;
 Miner Enchantment;                  Fargo;                                      Ultrabright Helmet;
 Mechanical Ruler;                   ;                                           Mechanic;
 Presserator;                        ;                                           Traveling Merchant;
@@ -1395,7 +1559,7 @@ Moon Shell;                         ;                                           
 Celestial Shell;                    ;                                           Tinkerer's Workshop & Celestial Stone & Moon Shell;
 Berserker's Glove;                  ;                                           Tinkerer's Workshop & Power Glove & Wall of Flesh;
 KO Cannon;                          ;                                           Wall of Flesh & Blood Moon;
-Ice Sickle;                         ;                                           Wall of Flesh;
+Ice Sickle;                         ;                                           Wall of Flesh & Underground;
 Drippler Crippler;                  ;                                           Wall of Flesh & Blood Moon;
 Scourge of the Corrupter;           ;                                           Dungeon & Evil Key;
 Kraken;                             ;                                           Dungeon & Wall of Flesh & Plantera;
@@ -1427,7 +1591,7 @@ Sharpshooter's Essence;             Fargo;                                      
 Recon Scope;                        ;                                           Tinkerer's Workshop & Dungeon & Wall of Flesh & Plantera;
 Molten Quiver;                      ;                                           Tinkerer's Workshop & Magic Quiver & Magma Stone;
 Stalker's Quiver;                   ;                                           Tinkerer's Workshop & Magic Quiver;
-Dart Pistol;                        ;                                           Wall of Flesh;
+Dart Pistol;                        ;                                           Wall of Flesh & Cavern;
 Megashark;                          ;                                           Hardmode Anvil & Arms Dealer & Illegal Gun Parts & Soul of Might & Shark Fin;
 Pulse Bow;                          ;                                           Hardmode Anvil & Shroomite Bar;
 Nail Gun;                           ;                                           Solar Eclipse & Plantera;
@@ -1439,7 +1603,7 @@ Elf Melter;                         ;                                           
 Xenopopper;                         ;                                           #Martian Madness;
 Celebration Mk2;                    ;                                           #Moon Lord;
 Quiver of Nihility;                 Calamity;                                   Hardmode Anvil & Magic Quiver & Fragment & Dark Plasma;
-Archerfish;                         Calamity;                                   Skeletron;
+Archerfish;                         Calamity;                                   Skeletron & Underground;
 Megalodon;                          Calamity;                                   Hardmode Anvil & Megashark & Archerfish & Depth Cells & Planty Mush;
 Seadragon;                          Calamity;                                   Hardmode Anvil & Megalodon & Necroplasm & Sea Prism & Armored Shell;
 Thermocline Blaster;                Calamity;                                   Phoenix Blaster & Essence of Havoc & Essence of Eleum;
@@ -1462,13 +1626,13 @@ Sniper's Soul;                      Fargo;                                      
 Gray Zapinator;                     ;                                           Traveling Merchant & (Eye of Cthulhu | Evil Boss | Queen Bee | Skeletron | Wall of Flesh);
 Weather Pain;                       ;                                           #Deerclops;
 Water Bolt;                         ;                                           Dungeon;
-Flamelash;                          ;                                           Dungeon;
+Flamelash;                          ;                                           Dungeon & Underworld;
 Apprentice's Essence;               Fargo;                                      Tinkerer's Workshop & Gray Zapinator & Weather Pain & Water Bolt & Flamelash & Emblem & Hallowed Bar;
 Celestial Cuffs;                    ;                                           Tinkerer's Workshop;
 Mana Cloak;                         ;                                           Tinkerer's Workshop & Mana Flower & Wall of Flesh;
 Magnet Flower;                      ;                                           Tinkerer's Workshop & Mana Flower;
 Arcane Flower;                      ;                                           Tinkerer's Workshop & Mana Flower & Wall of Flesh;
-Medusa Head;                        ;                                           Wall of Flesh;
+Medusa Head;                        ;                                           Wall of Flesh & Undercavern;
 Blood Thorn;                        ;                                           Wall of Flesh & Blood Moon;
 Magnet Sphere;                      ;                                           Dungeon & Wall of Flesh & Plantera;
 Betsy's Wrath;                      ;                                           #Betsy;

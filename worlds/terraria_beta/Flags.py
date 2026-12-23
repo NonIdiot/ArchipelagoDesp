@@ -33,25 +33,46 @@ rule_flags = [
     "Health",
     "Quarter Fruit",
     "Depth",
+    "Depth Achievement",
     "Research",
     "SphereOneResearch", # could probably be consolidated so that these ones ALSO disappear when researchsanity is off, but oh well
     "ResearchGroup",
     "ResearchItem",
 ]
 
-# Flags that indicate the attached event may be necessary for progression
-special_events = [
+store_location_name = {
+    "Location",
+    "Achievement",
+}
+
+list_flags = {
+    "Item",
+    "Location",
+    "Achievement",
     "Npc",
     "Depth",
+    "Depth Achievement",
     "Pet",
-    "Pickaxe",
-    "Hammer",
     "Mech Boss",
-    "Minions",
-    "Armor Minions",
+    "Final Boss",
     "Health",
     "Quarter Fruit",
-]
+}
+
+tuple_list_flags = {
+    "Progressive Item",
+    "Pickaxe",
+    "Hammer",
+    "Minions",
+    "Armor Minions",
+}
+
+assert not list_flags.intersection(tuple_list_flags)
+
+item_flag_to_group = {
+    "Item": "Flags",
+    "Npc": "NPCs",
+}
 
 def invalid_flag(flags: List[str], options: TerrariaOptions):
     for flag in flags:
@@ -84,15 +105,19 @@ def invalid_flag(flags: List[str], options: TerrariaOptions):
             case "Grindy":
                 valid_flag = options.grindy_achievements.value
             case "Fishing":
-                valid_flag = options.fishing_achievements.value or options.fishing_logic.value
-            case "Depth":
+                valid_flag = options.fishing_achievements.value or options.fishing_skips.value
+            case "Depth" | "Depth Achievement":
                 valid_flag = options.randomize_depth.value
-            case "Research":
+            #region Researchsanity13
+            case "Research" | "SphereOneResearch":
                 valid_flag = options.researchsanity.value > 0
             case "ResearchGroup":
                 valid_flag = options.researchsanity.value > 0 or options.research_locked_behind_items > 0
             case "ResearchItem":
                 valid_flag = options.research_locked_behind_items > 0
+            #endregion
+            #case _:
+            #    raise Exception("Flag "+flag+" is invalid.")
         if not valid_flag:
             return True
     return False
@@ -110,8 +135,13 @@ def is_location_only(flags: List[str], options: TerrariaOptions | None = None) -
                 return True
             case "Achievement":
                 return True
+            case "Depth Achievement":
+                return True
+            #region Researchsanity14
             case "Research":
-                return (not "Item" in flags)
+                if ("Item" not in flags):
+                    return True
+            #endregion
     return False
 
 def is_item_only(flags: List[str]) -> bool:

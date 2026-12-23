@@ -38,7 +38,7 @@ class Goal(Choice):
     Primordial Wyrm and Boss Rush are accessible relatively early, so consider "Items" or
     "Locations" accessibility to avoid getting stuck on the goal.
 
-    FOR THE BETA: Note that the Wall of Flesh goal is intended to be played with NPC Rando on.
+    FOR THE BETA: Note that the Wall of Flesh goal is intended to be played with NPC Rando or Depth Rando on.
     Otherwise, the generated game will be immediately goal-able.
     Deviantt goal can be goaled in sphere 1, it is intended to be played in very short syncs.
     """
@@ -93,7 +93,7 @@ class ShuffleUpTo(Choice):
 
 class RandomizeNPCs(DefaultOnToggle):
     """
-    Randomizes all vanilla NPCs, putting them into the item pool. Fulfilling a certain NPC's recruit criteria rewards a check.
+    Randomizes all vanilla NPCs (other than Pets), putting them into the item pool. Fulfilling a certain NPC's recruit criteria rewards a check.
     """
     display_name = "Randomize NPCs"
 
@@ -103,15 +103,17 @@ class RandomizeDepth(Choice):
     Randomizes the maximum depth you are able to traverse, initially restricting you to the Surface and Space layers.
     Receiving "Progressive Depth" items increments how many layers you can traverse downward, through the Underground, Cavern and Underworld respectively.
     Adds checks upon collecting the achievements "Into Orbit", "It's Getting Hot in Here" and "Rock Bottom".
-    Use the gen safety option if you want structures and items that vary in spawn depth to only be considered accessible
-    when the Caverns are accessible. Otherwise, anything that *can* generate in the Underground layer will only need
-    access to that layer.
+
+    Use the gen safety option if you want structures and items that vary in spawn depth to require their deepest
+    possible layer to be accessible.
+    If you plan on playing on a small world, consider enabling gen_safety_small.
     """
 
     display_name = "Randomize Maximum Depth"
     option_off = 0
     option_on = 1
     option_gen_safety = 2
+    option_gen_safety_small = 3
     default = 0
 
 
@@ -131,7 +133,10 @@ class NormalAchievements(DefaultOnToggle):
 
 
 class RareAchievements(Toggle):
-    """If Normal Achievements are enabled, adds checks upon collecting grindy achievements involving rare enemies/drops"""
+    """
+    If Normal Achievements are enabled, adds checks upon collecting grindy achievements involving rare enemies/drops.
+    Additionally, (regardless of Normal Achievements), enabling this option allows for more grindy methods of obtaining existing checks.
+    """
 
     display_name = "Rare Achievements"
 
@@ -158,8 +163,8 @@ class GrindyAchievements(Toggle):
 
 class FishingAchievements(Toggle):
     """
-    Adds checks upon collecting fishing quest achievements.
-    If enabled, will also enable fishing logic.
+    Adds checks upon collecting fishing quest achievements (which requires 200 Fishing Quests to be completed).
+    If enabled, will also enable fishing skips.
     """
 
     display_name = "Fishing Quest Achievements"
@@ -171,6 +176,11 @@ class Researchsanity(Range):
     They are randomly selected out of a curated list, with a certain percentage guaranteed to be
     in Sphere 1. If set to a value above the amount of potential AP locations, it is reduced to
     however many are possible.
+    
+    Note that with some settings combinations, the total amount of Researchsanity locations may be
+    slightly below the chosen value due to no possible item combination making a given location possible to get.
+    (For instance, Princess Fish is removed if Fishing Skips are disabled, due to no possible way of
+    obtaining it.)
     """
     display_name = "Researchsanity"
     range_start = 0
@@ -190,8 +200,9 @@ class ResearchsanitySeed(Range):
 
 class ResearchLockedBehindItems(Choice):
     """
-    This locks the ability to research certain types of items behind items.
-    If there are not enough locations to account for them, they are reduced in order to allow for all progression.
+    If Researchsanity is enabled, this locks the ability to research certain types of ingame items behind AP items.
+    The more AP items restrict research, the more multiworld spheres there may be.
+    If there are not enough locations to account for them, the amount is reduced in order to allow for all progression.
     (These items are prioritized over the "Fill Extra Checks With" below.)
     """
     display_name = "Research Locked Behind Items"
@@ -243,17 +254,18 @@ class HealthLogicHandicap(Range):
     default = 0
 
 
-class FishingLogic(Toggle):
+class FishingSkips(Toggle):
     """
     Considers fishing for obtaining certain resources. Automatically enabled if fishing_advancements is enabled.
     If disabled, certain achievements (like Black Mirror) may become inaccessible.
     """
 
-    display_name = "Fishing Logic"
+    display_name = "Fishing Skips"
 
 
 class CompressedPlaythrough(DefaultOnToggle):
     """
+    (Mainly relevant for multiworld hosts, not players)
     Turn this on if you want the playthrough in the spoiler log to be compressed so it only shows the locations.
     Turn this off if you want the playthrough in the spoiler log to show both locations and events. 
     """
@@ -288,7 +300,7 @@ ter_option_groups = [
         ShimmerSkips,
         HealthLogic,
         HealthLogicHandicap,
-        FishingLogic,
+        FishingSkips,
     ]),
 ]
 
@@ -314,6 +326,6 @@ class TerrariaOptions(PerGameCommonOptions):
     shimmer_skips: ShimmerSkips
     health_logic: HealthLogic
     health_logic_handicap: HealthLogicHandicap
-    fishing_logic: FishingLogic
+    fishing_skips: FishingSkips
     compressed_playthrough: CompressedPlaythrough
     death_link: DeathLink
